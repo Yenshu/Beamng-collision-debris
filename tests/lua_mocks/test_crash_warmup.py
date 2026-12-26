@@ -63,9 +63,9 @@ for i in range(1,len(created)+1):
  if o.type in counts: counts[o.type]+=1
  if o.type=='TSStatic' and o.hidden: hidden+=1
 print('created after mission load',counts,'hidden TSStatic',hidden)
-assert counts['TSStatic']==430,counts
+assert counts['TSStatic']==458,counts
 assert counts['Material']==30,counts
-assert hidden==430,hidden
+assert hidden==458,hidden
 before=len(created)
 mod.onVehicleImpact(1,0,0,0.5,1,0,0,0.9,2)
 after=len(created)
@@ -87,5 +87,5 @@ assert yellowTintCount>0,'vehicle Point4F-style x/y/z paint color was not applie
 mod.onClientEndMission('/levels/test')
 deleted=sum(1 for i in range(1,len(created)+1) if created[i].type=='TSStatic' and created[i].deleted)
 print('deleted TSStatic',deleted)
-assert deleted==430,deleted
+assert deleted==458,deleted
 print('PASS')

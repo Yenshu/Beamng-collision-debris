@@ -21,10 +21,6 @@ local dropHitHandler = nil
 local randRange = geUtils.randRange
 local scaleVector = vec3(1, 1, 1)
 
-local function hiddenVec()
-  return vec3(cfg.hiddenPosition.x, cfg.hiddenPosition.y, cfg.hiddenPosition.z)
-end
-
 local function hideEntry(entry)
   entry.active = false
   activeDrops[entry] = nil
@@ -56,7 +52,7 @@ local function spawnDroplet(vehId, state)
     hideEntry(entry)
   end
 
-  local severity = math.max(0.1, math.min(1.0, state.severity or 0.4))
+  local severity = geUtils.clampRange(state.severity or 0.4, 0.1, 1.0)
   entry.pos:set(
     state.pos.x + randRange(-0.018, 0.018),
     state.pos.y + randRange(-0.018, 0.018),
@@ -103,7 +99,7 @@ function M.init(configValues)
       pool[#pool + 1] = {
         obj = obj,
         active = false,
-        pos = hiddenVec(),
+        pos = geUtils.copyVector(cfg.hiddenPosition),
         vel = vec3(0, 0, 0),
         groundZ = 0,
       }
@@ -119,7 +115,7 @@ end
 
 -- Vehicle Lua heartbeats this while the stationary leak/puddle episode is active.
 function M.heartbeat(vehId, episode, pos, severity)
-  if not initialized or not pos then return end
+  if not initialized or not geUtils.validWorldPos(pos) then return end
   vehId = tonumber(vehId) or -1
 
   local state = vehicleStates[vehId]
@@ -128,17 +124,23 @@ function M.heartbeat(vehId, episode, pos, severity)
     vehicleStates[vehId] = state
   end
   if not state.pos then
-    state.pos = vec3(pos.x, pos.y, pos.z)
+    state.pos = geUtils.copyVector(pos)
   else
     state.pos:set(pos.x, pos.y, pos.z)
   end
   state.episode = math.floor(tonumber(episode) or 0)
-  state.severity = math.max(0.1, math.min(1.0, severity or 0.4))
+  state.severity = geUtils.clampRange(severity or 0.4, 0.1, 1.0)
   state.lastSeen = clockTime
 end
 
-function M.stopVehicle(vehId)
-  vehicleStates[tonumber(vehId) or -1] = nil
+function M.stopVehicle(vehId, discardDrops)
+  vehId = tonumber(vehId) or -1
+  vehicleStates[vehId] = nil
+  if discardDrops then
+    for entry in pairs(activeDrops) do
+      if entry.vehId == vehId then hideEntry(entry) end
+    end
+  end
 end
 
 function M.update(dt)

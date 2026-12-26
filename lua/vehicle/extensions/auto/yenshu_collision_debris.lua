@@ -51,6 +51,7 @@ local function setEnabled(state)
   syncLiquidSprayEnabled()
   if not enabled then
     impacts.clearPending()
+    fluidProbe.reset()
     liquidSpray.reset()
     scrape.resetDetection()
     roofSlide.resetDetection()
@@ -113,7 +114,12 @@ local function onExtensionLoaded()
   registerDamageTrackerUpdates()
 end
 
+local function onExtensionUnloaded()
+  nodeCollisionEvents.uninstall()
+end
+
 M.onExtensionLoaded = onExtensionLoaded
+M.onExtensionUnloaded = onExtensionUnloaded
 M.onReset = onReset
 M.onBeamBroke = onBeamBroke
 M.onBeamDeformed = onBeamDeformed

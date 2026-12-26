@@ -47,14 +47,13 @@ local function discoverRadiatorNodeIds()
     for key, node in pairs(v.data.nodes) do
       if type(node) == "table" then
         if isRadiatorEngineGroup(node.engineGroup) then
-          addNodeIdToSet(nodeIds, node.cid or key)
+          addNodeIdToSet(nodeIds, util.nodeIdFromNodeData(key, node))
         end
       end
     end
   end
 
-  local hasDirectNode = false
-  for _ in pairs(nodeIds) do hasDirectNode = true break end
+  local hasDirectNode = next(nodeIds) ~= nil
 
   if not hasDirectNode and beamstate and type(beamstate.deformGroupsTriggerBeam) == "table" and v and v.data and type(v.data.beams) == "table" then
     for groupName, beamId in pairs(beamstate.deformGroupsTriggerBeam) do
@@ -69,8 +68,7 @@ local function discoverRadiatorNodeIds()
     end
   end
 
-  hasDirectNode = false
-  for _ in pairs(nodeIds) do hasDirectNode = true break end
+  hasDirectNode = next(nodeIds) ~= nil
 
   if not hasDirectNode and v and v.data and type(v.data.beams) == "table" then
     for _, beam in pairs(v.data.beams) do
@@ -81,8 +79,7 @@ local function discoverRadiatorNodeIds()
     end
   end
 
-  local hasAnyNode = false
-  for _ in pairs(nodeIds) do hasAnyNode = true break end
+  local hasAnyNode = next(nodeIds) ~= nil
   if hasAnyNode then
     cachedNodeIds = nodeIds
   end
@@ -90,24 +87,8 @@ local function discoverRadiatorNodeIds()
 end
 
 local function getNearestRadiatorNodeId(referencePos)
-  if not referencePos or not tonumber(referencePos.x) or not tonumber(referencePos.y) or not tonumber(referencePos.z) then return nil end
   local nodeIds = cachedNodeIds or discoverRadiatorNodeIds()
-  local bestNodeId = nil
-  local bestDistanceSq = math.huge
-  for nodeId in pairs(nodeIds) do
-    local pos = getAbsoluteNodePosition(nodeId)
-    if pos and tonumber(pos.x) and tonumber(pos.y) and tonumber(pos.z) then
-      local dx = pos.x - referencePos.x
-      local dy = pos.y - referencePos.y
-      local dz = pos.z - referencePos.z
-      local distanceSq = dx * dx + dy * dy + dz * dz
-      if distanceSq < bestDistanceSq then
-        bestDistanceSq = distanceSq
-        bestNodeId = nodeId
-      end
-    end
-  end
-  return bestNodeId
+  return util.nearestNodeId(referencePos, nodeIds)
 end
 
 local function getRadiatorWorldPosition()

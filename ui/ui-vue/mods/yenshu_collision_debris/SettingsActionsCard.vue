@@ -65,24 +65,24 @@ async function resetDefaults() {
 }
 
 .rail-action-button {
-  --bng-icon-size: 1.5em;
+  --bng-icon-size: 1.15em;
   --bng-content-align: center;
 
-  width: 14rem;
-  min-height: 2.5em;
+  width: auto;
+  min-height: 1.95rem;
   margin: 0;
-  padding: 0.45em 0.65em 0.5em;
+  padding: 0.3rem 0.8rem;
   justify-content: flex-start;
   gap: 0.5em;
   border: 0.0625rem solid rgba(150, 145, 154, 0.72);
   border-radius: var(--bng-corners-1);
   background: linear-gradient(90deg, rgb(123, 73, 45) 0%, rgb(55, 58, 69) 100%);
   color: var(--bng-off-white);
+  font-size: 0.88rem;
   text-align: left;
 
   .button-label {
-    font-size: 0.9em;
-    line-height: 1.15;
+    line-height: 1.2;
     white-space: nowrap;
   }
 
@@ -108,18 +108,11 @@ async function resetDefaults() {
   }
 }
 
-.action-description {
-  max-width: 20rem;
-  color: var(--bng-off-white);
-  font-size: 0.93em;
-  font-weight: 700;
-  line-height: 1.15;
-}
-
+.action-description,
 .reset-message {
-  color: var(--bng-cool-gray-300);
-  font-size: 0.82em;
-  line-height: 1.2;
+  color: var(--bng-cool-gray-200, var(--bng-off-white));
+  font-size: 0.84rem;
+  line-height: 1.3;
 }
 
 .reset-message.error {

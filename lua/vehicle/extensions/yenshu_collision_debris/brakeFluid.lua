@@ -11,7 +11,7 @@ local util = require("vehicle/extensions/yenshu_collision_debris/util")
 local brakeFluidDamage = require("vehicle/extensions/yenshu_collision_debris/brakeFluidDamage")
 local wheelIdentity = require("vehicle/extensions/yenshu_collision_debris/wheelIdentity")
 
-local clamp01 = util.clamp01
+local clampUnitRange = util.clampUnitRange
 local queueCollisionEvent = util.queueCollisionEvent
 
 local brakeFluidSentWheels = {}
@@ -25,7 +25,7 @@ local function scanAndQueueBrakeFluid(probe, damageSnapshot)
     local previousWheelDamage = brakeFluidSentWheels[wheelDamage.key] or 0
     local shouldQueue = previousWheelDamage <= 0 or wheelDamage.damage > previousWheelDamage + 0.15
     if queued < 4 and shouldQueue then
-      local severity = clamp01(wheelDamage.damage * (0.45 + probe.intensity * 0.55))
+      local severity = clampUnitRange(wheelDamage.damage * (0.45 + probe.intensity * 0.55))
       local pos = wheelDamage.pos
       local vel = probe.vel
       local didQueue = queueCollisionEvent(

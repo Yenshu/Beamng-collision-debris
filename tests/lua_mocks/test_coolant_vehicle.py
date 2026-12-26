@@ -71,7 +71,7 @@ lua.globals().currentVel=lua.eval('vec3')(2,0,0)
 for i in range(10): mod.updateGFX(0.1)
 after=len([x for x in [lua.globals().queued[i] for i in range(1,len(lua.globals().queued)+1)] if 'onVehicleCoolantPool(' in x])
 print('move before/after',before,after)
-stopq=[x for x in [lua.globals().queued[i] for i in range(1,len(lua.globals().queued)+1)] if 'onVehicleCoolantPoolStop' in x]
+stopq=[x for x in [lua.globals().queued[i] for i in range(1,len(lua.globals().queued)+1)] if 'onVehicleCoolantPoolStop(42)' in x]
 print('stop queues',len(stopq))
 assert stopq, 'no coolant pool stop queue'
 assert after==before,'pool kept queueing while moving'
@@ -97,5 +97,8 @@ q=[lua.globals().queued[i] for i in range(1,len(lua.globals().queued)+1)]
 breaks=[x for x in q if 'onVehicleCoolantBreak' in x]
 print('repeat crash breaks',len(breaks),breaks[-1] if breaks else None)
 assert len(breaks)>=2,'no repeat coolant crash splash while radiator already broken'
+
+mod.onReset()
+assert 'onVehicleCoolantPoolStop(42, true)' in lua.globals().queued[len(lua.globals().queued)]
 
 print('PASS')

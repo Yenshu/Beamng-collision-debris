@@ -12,7 +12,7 @@ const BUTTON = {
   label: "Collision Debris",
   icon: "wrench",
   componentName: "/ui/ui-vue/mods/yenshu_collision_debris/ClearAllBindingCard.vue",
-  card2ComponentName: "/ui/ui-vue/mods/yenshu_collision_debris/LifetimeSettingsCard.vue",
+  card2ComponentName: "/ui/ui-vue/mods/yenshu_collision_debris/ExperimentalFeaturesCard.vue",
 }
 
 export async function onLoad() {

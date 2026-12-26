@@ -40,10 +40,9 @@ local function buildScrapeCandidates()
   local entries = {}
   local minLong, maxLong = math.huge, -math.huge
   for key, node in pairs(v.data.nodes) do
-    local nodeId = type(node) == "table" and util.normalizeNodeId(node.cid) or nil
-    if not nodeId then nodeId = util.normalizeNodeId(key) end
+    local nodeId = util.nodeIdFromNodeData(key, node)
     if nodeId and not wheelNodes[nodeId] then
-      local relPos = obj:getNodePosition(nodeId)
+      local relPos = util.getRelativeNodePosition(nodeId)
       if relPos then
         local longitudinal = relPos.x * forward.x + relPos.y * forward.y + relPos.z * forward.z
         entries[#entries + 1] = { id = nodeId, longitudinal = longitudinal }
@@ -97,12 +96,12 @@ local function scanForGroundScrape()
   local vehPos = obj:getPosition()
   local vel = obj:getVelocity()
   if not vehPos or not vel then return end
-  local horizontalSpeed = math.sqrt(vel.x * vel.x + vel.y * vel.y)
+  local horizontalSpeed = util.planarSpeedXY(vel.x, vel.y)
   if horizontalSpeed < SCRAPE_MIN_SPEED then return end
 
   local best = nil
   for _, nodeId in ipairs(scrapeCandidates) do
-    local relPos = obj:getNodePosition(nodeId)
+    local relPos = util.getRelativeNodePosition(nodeId)
     if relPos then
       local wx = vehPos.x + relPos.x
       local wy = vehPos.y + relPos.y
@@ -128,8 +127,8 @@ local function scanForGroundScrape()
     end
   end
 
-  local speedFactor = math.max(0, math.min(1, horizontalSpeed / 12.0))
-  local intensity = math.max(0.25, math.min(1.0, scrapeIntensity * (0.55 + speedFactor * 0.45)))
+  local speedFactor = util.clampUnitRange(horizontalSpeed / 12.0)
+  local intensity = util.clampRange(scrapeIntensity * (0.55 + speedFactor * 0.45), 0.25, 1.0)
   util.queueCollisionEvent(
     "onVehicleScrape",
     "%d, %.3f, %.3f, %.3f, %.3f, %.3f, %.3f, %.3f",

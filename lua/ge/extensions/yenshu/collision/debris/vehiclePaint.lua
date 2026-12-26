@@ -5,6 +5,9 @@
 
 local M = {}
 
+local geUtils = require("ge/extensions/yenshu/collision/debris/geUtils")
+local clampUnitRange = geUtils.clampUnitRange
+
 local function readColorComponent(value, key1, key2)
   for _, key in ipairs({ key1, key2 }) do
     local ok, component = pcall(function() return value[key] end)
@@ -27,7 +30,7 @@ local function parseColorValue(value)
     b = b or value[3]
   end
   if type(r) == "number" and type(g) == "number" and type(b) == "number" then
-    return { r = math.max(0, math.min(1, r)), g = math.max(0, math.min(1, g)), b = math.max(0, math.min(1, b)) }
+    return { r = clampUnitRange(r), g = clampUnitRange(g), b = clampUnitRange(b) }
   end
 
   local numbers = {}
@@ -38,9 +41,9 @@ local function parseColorValue(value)
   if #numbers >= 3 then
     local scale = math.max(numbers[1], numbers[2], numbers[3]) > 1 and 255 or 1
     return {
-      r = math.max(0, math.min(1, numbers[1] / scale)),
-      g = math.max(0, math.min(1, numbers[2] / scale)),
-      b = math.max(0, math.min(1, numbers[3] / scale)),
+      r = clampUnitRange(numbers[1] / scale),
+      g = clampUnitRange(numbers[2] / scale),
+      b = clampUnitRange(numbers[3] / scale),
     }
   end
   return nil

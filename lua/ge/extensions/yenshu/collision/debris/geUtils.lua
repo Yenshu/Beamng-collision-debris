@@ -1,9 +1,26 @@
 -- Copyright (c) 2026 Yenshu
 -- SPDX-License-Identifier: MPL-2.0
 
--- Shared Game Engine utility helpers for yenshu_collision_debris object pools.
+-- Shared Game Engine math, vector, ground-probe, and object-pool helpers.
 
 local M = {}
+
+local function clampRange(value, minVal, maxVal)
+  return math.max(minVal, math.min(maxVal, value))
+end
+
+local function clampUnitRange(value)
+  return clampRange(value or 0, 0, 1)
+end
+
+local function validWorldPos(pos)
+  return pos and tonumber(pos.x) and tonumber(pos.y) and tonumber(pos.z)
+end
+
+local function copyVector(value)
+  if not validWorldPos(value) then return nil end
+  return vec3(value.x, value.y, value.z)
+end
 
 local function randRange(minVal, maxVal)
   return minVal + math.random() * (maxVal - minVal)
@@ -90,6 +107,10 @@ local function createHiddenTSStatic(shapePath, objectName, hiddenPosition, logTa
   return staticObj
 end
 
+M.validWorldPos = validWorldPos
+M.clampRange = clampRange
+M.clampUnitRange = clampUnitRange
+M.copyVector = copyVector
 M.randRange = randRange
 M.randomUnitQuat = randomUnitQuat
 M.probeGroundHeight = probeGroundHeight

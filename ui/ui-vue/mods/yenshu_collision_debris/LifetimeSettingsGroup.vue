@@ -110,6 +110,7 @@ function saveSetting(key, value) {
 
 <style lang="scss" scoped>
 .settings-group {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
 }
@@ -119,7 +120,7 @@ function saveSetting(key, value) {
   top: 0;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(10.5rem, 1fr) minmax(9.5rem, 11.5rem);
+  grid-template-columns: minmax(0, 1fr) minmax(min(15.5rem, 60%), min(22rem, 65%));
   align-items: center;
   gap: 0.6rem;
   padding: 0.42rem 0.55rem;
@@ -138,8 +139,9 @@ function saveSetting(key, value) {
   background: none;
   border: none;
   font: inherit;
-  font-size: 0.95em;
-  font-weight: 400;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
   text-align: left;
   cursor: pointer;
 }
@@ -151,6 +153,7 @@ function saveSetting(key, value) {
 
 .category-chevron {
   --bng-icon-size: 0.95em;
+  flex-shrink: 0;
   color: var(--bng-cool-gray-300);
 }
 
@@ -163,19 +166,24 @@ function saveSetting(key, value) {
 }
 
 .bulk-label {
-  color: var(--bng-cool-gray-300);
-  font-size: 0.78em;
+  color: var(--bng-cool-gray-200, var(--bng-off-white));
+  font-size: 0.95rem;
   white-space: nowrap;
 }
 
 .category-settings {
   display: flex;
   flex-direction: column;
-  padding: 0.15rem 0.35rem 0.25rem 1.15rem;
+  gap: 0.25rem;
+  padding: 0.35rem 0.55rem 0.4rem;
 }
 
-.setting-row {
-  padding: 0.1rem 0;
+.category-settings .setting-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.2rem 0;
 }
 
 .setting-copy {
@@ -184,20 +192,44 @@ function saveSetting(key, value) {
 
 strong {
   display: block;
-  font-size: 0.93em;
-  line-height: 1.15;
+  font-size: 0.95rem;
+  line-height: 1.2;
 }
 
 .description {
-  margin-top: 0.1rem;
-  color: var(--bng-cool-gray-300);
-  font-size: 0.82em;
-  line-height: 1.2;
+  margin-top: 0.2rem;
+  color: var(--bng-cool-gray-200, var(--bng-off-white));
+  font-size: 0.84rem;
+  line-height: 1.3;
 }
 
 .category-slider,
 .lifetime-slider {
   width: 100%;
   min-width: 0;
+  font-size: 0.95rem;
+
+  :deep(.bng-slider-input) {
+    min-width: 0;
+  }
+
+  :deep(input:not([type="range"])) {
+    box-sizing: border-box;
+    width: 3.6rem;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 0;
+    height: 1.65rem;
+    padding: 0.15rem 0.3rem;
+    font-size: 0.9rem;
+    line-height: 1.2;
+  }
+}
+
+@container (max-width: 25rem) {
+  .category-header,
+  .category-settings .setting-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 </style>

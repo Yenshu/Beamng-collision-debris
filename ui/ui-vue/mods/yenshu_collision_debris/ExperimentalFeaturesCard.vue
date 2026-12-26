@@ -9,6 +9,7 @@
           <div class="description">{{ feature.description }}</div>
         </div>
         <BngSwitch
+          class="feature-switch"
           :model-value="featureValues[feature.key] === true"
           :disabled="loading || saving"
           @update:model-value="value => saveFeature(feature.key, value)"
@@ -94,11 +95,16 @@ onUnmounted(() => {
 </script>
 
 <style lang="scss" scoped>
+:global(.layout-menu .menu-screen .menu-content .menu-content-card.menu-content-card-2:has(.experimental-features-card)) {
+  width: clamp(14rem, 17vw, 20rem) !important;
+  max-width: min(100%, 25vw);
+}
+
 .experimental-features-card {
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
-  padding: 0;
+  padding: 0.55rem;
   color: var(--bng-off-white);
 }
 
@@ -112,30 +118,34 @@ onUnmounted(() => {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.75rem;
+  gap: 1rem;
 }
 
 .feature-copy {
   min-width: 0;
 }
 
+.feature-switch {
+  margin-right: 0.25rem;
+  transform: scale(1.3);
+  transform-origin: right center;
+}
+
 strong {
   display: block;
-  font-size: 0.93em;
-  line-height: 1.15;
+  font-size: 0.95rem;
+  line-height: 1.2;
 }
 
 .description {
-  margin-top: 0.1rem;
-  color: var(--bng-cool-gray-300);
-  font-size: 0.82em;
-  line-height: 1.2;
+  margin-top: 0.2rem;
 }
 
+.description,
 .feature-message {
-  color: var(--bng-cool-gray-300);
-  font-size: 0.82em;
-  line-height: 1.2;
+  color: var(--bng-cool-gray-200, var(--bng-off-white));
+  font-size: 0.84rem;
+  line-height: 1.3;
 }
 
 .feature-message.error {

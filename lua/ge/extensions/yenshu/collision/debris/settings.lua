@@ -209,6 +209,32 @@ function M.uiSet(key, value, expectedRevision)
   return publicState(true, saved, saved and "" or "save_failed")
 end
 
+function M.uiSetLifetimes(updates, expectedRevision)
+  if tonumber(expectedRevision) ~= settingsRevision then
+    return publicState(false, false, "settings_reset")
+  end
+  if type(updates) ~= "table" or next(updates) == nil then
+    return publicState(false, false, "invalid_value")
+  end
+
+  local validated = {}
+  for key, value in pairs(updates) do
+    local definition = definitions[key]
+    if not definition then return publicState(false, false, "unknown_setting") end
+    local seconds = coerceSeconds(value, definition)
+    if not seconds then return publicState(false, false, "invalid_value") end
+    validated[key] = seconds
+  end
+
+  for key, seconds in pairs(validated) do
+    values[key] = seconds
+  end
+  applyRuntimeValues()
+
+  local saved = writeSettings()
+  return publicState(true, saved, saved and "" or "save_failed")
+end
+
 function M.uiResetDefaults()
   settingsRevision = settingsRevision + 1
   for key, definition in pairs(definitions) do

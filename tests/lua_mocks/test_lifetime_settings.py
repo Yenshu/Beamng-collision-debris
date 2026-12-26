@@ -152,4 +152,26 @@ bad = settings.uiSet('unknownSetting', 7.0)
 assert bad.success is False and bad.reason == 'unknown_setting'
 bad = settings.uiSet('mediumDebrisLifetimeSeconds', 'not-a-number')
 assert bad.success is False and bad.reason == 'invalid_value'
+
+batch = lua.table_from({'mediumDebrisLifetimeSeconds': 30.0, 'largeDebrisLifetimeSeconds': 60.0})
+stale = settings.uiSetLifetimes(batch, 0)
+assert stale.success is False and stale.reason == 'settings_reset'
+assert config.debris.medium.lifetimeSeconds == reset.settings.mediumDebrisLifetimeSeconds
+assert config.debris.large.lifetimeSeconds == reset.settings.largeDebrisLifetimeSeconds
+for updates, reason in [
+    ({}, 'invalid_value'),
+    ({'mediumDebrisLifetimeSeconds': 30.0, 'largeDebrisLifetimeSeconds': 'not-a-number'}, 'invalid_value'),
+    ({'mediumDebrisLifetimeSeconds': 30.0, 'liquidImpactSpray': True}, 'unknown_setting'),
+]:
+    rejected = settings.uiSetLifetimes(lua.table_from(updates), 1)
+    assert rejected.success is False and rejected.reason == reason
+    assert config.debris.medium.lifetimeSeconds == reset.settings.mediumDebrisLifetimeSeconds
+    assert lua.eval('#writes') == 10
+accepted = settings.uiSetLifetimes(batch, 1)
+assert accepted.success is True and accepted.saved is True
+assert config.debris.medium.lifetimeSeconds == 30.0
+assert config.debris.large.lifetimeSeconds == 60.0
+assert lua.eval('#writes') == 11
+written = lua.eval('writes[11].out')
+assert written.mediumDebrisLifetimeSeconds == 30.0 and written.largeDebrisLifetimeSeconds == 60.0
 print('PASS')

@@ -120,7 +120,7 @@ end
 
 local function triggerGlassGroup(groupName, entry, triggerBeam)
   if triggeredGlassGroups[groupName] then return end
-  local center, node1, node2, nodeCount = getGlassEmitterPosition(entry)
+  local center, node1, node2 = getGlassEmitterPosition(entry)
   if not center or not node1 or not node2 then return end
 
   triggeredGlassGroups[groupName] = true

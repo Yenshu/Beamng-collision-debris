@@ -57,4 +57,15 @@ for i in range(1,len(created)+1):
  if p and abs((p[3] or -10000)+10000)>.1: visible=True
 print('visible_after_stop',visible)
 assert not visible
+
+hits=[]
+lua.globals().recordHit=lambda vehId: hits.append(vehId)
+mod.setDropHitHandler(lua.eval('function(vehId) recordHit(vehId) end'))
+for vehId in (42,43):
+ mod.heartbeat(vehId,1,lua.eval('vec3')(1,2,10),.5)
+mod.update(.17)
+mod.stopVehicle(42,True)
+mod.stopVehicle(43)
+for step in range(120): mod.update(.02)
+assert hits==[43],hits
 print('PASS')

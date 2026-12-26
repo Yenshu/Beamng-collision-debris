@@ -8,8 +8,7 @@
 local M = {}
 
 local listeners = {}
-local originalOnNodeCollision = nil
-local wrappedOnNodeCollision = nil
+local installation = nil
 local dispatchEnabled = true
 
 function M.registerListener(listener)
@@ -22,20 +21,32 @@ function M.setEnabled(state)
   dispatchEnabled = state and true or false
 end
 
-function M.install()
-  if wrappedOnNodeCollision and onNodeCollision == wrappedOnNodeCollision then return end
-  if type(onNodeCollision) ~= "function" then return end
+function M.uninstall()
+  if not installation then return end
+  installation.active = false
+  if onNodeCollision == installation.wrapper then
+    onNodeCollision = installation.previous
+  end
+  installation = nil
+end
 
-  originalOnNodeCollision = onNodeCollision
-  wrappedOnNodeCollision = function(...)
-    if dispatchEnabled then
+function M.install()
+  if installation and onNodeCollision == installation.wrapper then return end
+  M.uninstall()
+  local previous = onNodeCollision
+  if type(previous) ~= "function" then return end
+
+  local current = { active = true, previous = previous }
+  current.wrapper = function(...)
+    if current.active and dispatchEnabled then
       for i = 1, #listeners do
         pcall(listeners[i], ...)
       end
     end
-    return originalOnNodeCollision(...)
+    return previous(...)
   end
-  onNodeCollision = wrappedOnNodeCollision
+  installation = current
+  onNodeCollision = current.wrapper
 end
 
 return M

@@ -114,6 +114,7 @@ local function placeDecal(kind, groundPos, normal, velocity, width, length, useR
   local rot = buildSurfaceQuat(normal, velocity, useRandomYaw)
 
   entry.pos:set(groundPos.x, groundPos.y, groundPos.z)
+  entry.generation = (entry.generation or 0) + 1
   entry.age = 0
   entry.lifetime = lifetime
   entry.active = true
@@ -162,7 +163,7 @@ function M.init(decalConfig)
           list[#list + 1] = {
             obj = obj,
             kind = kind,
-            pos = vec3(cfg.hiddenPosition.x, cfg.hiddenPosition.y, cfg.hiddenPosition.z),
+            pos = geUtils.copyVector(cfg.hiddenPosition),
             age = 0,
             lifetime = nil,
             active = false,

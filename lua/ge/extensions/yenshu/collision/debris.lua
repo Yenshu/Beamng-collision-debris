@@ -16,7 +16,7 @@ local settings = require("ge/extensions/yenshu/collision/debris/settings")
 local vehiclePaint = require("ge/extensions/yenshu/collision/debris/vehiclePaint")
 
 local levelReady = false
-local MOD_VERSION = "0.4.7"
+local MOD_VERSION = "0.4.9"
 
 local function impactVectors(px, py, pz, vx, vy, vz)
   return vec3(px, py, pz), vec3(vx, vy, vz)
@@ -67,7 +67,7 @@ end
 
 -- Delayed engine-damage oil evaluation from Vehicle Lua. This is deliberately
 -- separate from the immediate impact burst so undamaged engines leave no oil.
-local function onVehicleFluidDamage(vehId, px, py, pz, vx, vy, vz, intensity, engineDamage)
+local function onVehicleFluidDamage(vehId, px, py, pz, vx, vy, vz, intensity, engineDamage, p1x, p1y, p1z, p2x, p2y, p2z, p3x, p3y, p3z)
   if not config.enabled then return end
   ensureInitialized()
 
@@ -78,7 +78,16 @@ local function onVehicleFluidDamage(vehId, px, py, pz, vx, vy, vz, intensity, en
     return
   end
 
-  groundDecals.addOilImpactDecal(pos, vel, clampedIntensity, clampedDamage)
+  if tonumber(p1x) and tonumber(p1y) and tonumber(p1z) and tonumber(p2x) and tonumber(p2y) and tonumber(p2z) and tonumber(p3x) and tonumber(p3y) and tonumber(p3z) then
+    local leakPathPositions = {
+      vec3(p1x, p1y, p1z),
+      vec3(p2x, p2y, p2z),
+      vec3(p3x, p3y, p3z),
+    }
+    groundDecals.addOilImpactDecal(pos, vel, clampedIntensity, clampedDamage, leakPathPositions)
+  else
+    groundDecals.addOilImpactDecal(pos, vel, clampedIntensity, clampedDamage)
+  end
 end
 
 
@@ -125,8 +134,9 @@ coolantDrips.setDropHitHandler(onCoolantDropHit)
 
 
 -- Vehicle Lua sends this when movement, repair, or coolant exhaustion ends a drip episode.
-local function onVehicleCoolantPoolStop(vehId)
-  coolantDrips.stopVehicle(vehId)
+local function onVehicleCoolantPoolStop(vehId, reset)
+  coolantDrips.stopVehicle(vehId, reset)
+  if reset then groundDecals.forgetCoolantPool(vehId) end
 end
 
 -- Called from Vehicle Lua when the delayed probe finds a damaged wheel corner.
@@ -305,6 +315,11 @@ local function uiSet(key, value, expectedRevision)
   return result
 end
 
+local function uiSetLifetimes(updates, expectedRevision)
+  settings.init(config)
+  return settings.uiSetLifetimes(updates, expectedRevision)
+end
+
 local function uiResetDefaults()
   settings.init(config)
   local result = settings.uiResetDefaults()
@@ -360,6 +375,7 @@ M.spawnTestImpact = spawnTestImpact
 M.getStats = getStats
 M.uiState = uiState
 M.uiSet = uiSet
+M.uiSetLifetimes = uiSetLifetimes
 M.uiResetDefaults = uiResetDefaults
 M.config = config
 

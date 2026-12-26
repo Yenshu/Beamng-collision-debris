@@ -10,6 +10,7 @@ local M = {}
 local util = require("vehicle/extensions/yenshu_collision_debris/util")
 local brakeFluid = require("vehicle/extensions/yenshu_collision_debris/brakeFluid")
 local engineDamage = require("vehicle/extensions/yenshu_collision_debris/engineDamage")
+local motionEvidence = require("vehicle/extensions/yenshu_collision_debris/motionEvidence")
 
 local queueCollisionEvent = util.queueCollisionEvent
 
@@ -28,9 +29,10 @@ end
 function M.handleImpact(avgPos, avgVel, intensity, wheelDamage)
   if pendingFluidProbe and not pendingFluidProbe.lastSentDamage then
     if intensity >= pendingFluidProbe.intensity then
-      pendingFluidProbe.pos = vec3(avgPos.x, avgPos.y, avgPos.z)
-      pendingFluidProbe.vel = vec3(avgVel.x, avgVel.y, avgVel.z)
+      pendingFluidProbe.pos = util.copyVector(avgPos)
+      pendingFluidProbe.vel = util.copyVector(avgVel)
       pendingFluidProbe.intensity = intensity
+      pendingFluidProbe.engineAnchor = motionEvidence.captureEngineAnchor(avgPos)
     end
     pendingFluidProbe.wheelImpactDamage = pendingFluidProbe.wheelImpactDamage or {}
     for wheelKey, damage in pairs(wheelDamage or {}) do
@@ -38,8 +40,8 @@ function M.handleImpact(avgPos, avgVel, intensity, wheelDamage)
     end
   else
     pendingFluidProbe = {
-      pos = vec3(avgPos.x, avgPos.y, avgPos.z),
-      vel = vec3(avgVel.x, avgVel.y, avgVel.z),
+      pos = util.copyVector(avgPos),
+      vel = util.copyVector(avgVel),
       intensity = intensity,
       timer = FLUID_PROBE_DELAY,
       scansRemaining = FLUID_PROBE_SCANS,
@@ -47,11 +49,13 @@ function M.handleImpact(avgPos, avgVel, intensity, wheelDamage)
       lastSentDamage = nil,
       wheelImpactDamage = wheelDamage or {}
     }
+    pendingFluidProbe.engineAnchor = motionEvidence.captureEngineAnchor(avgPos)
   end
 end
 
 local function updatePendingFluidProbe(dt, damageSnapshot)
   if not pendingFluidProbe then return end
+  motionEvidence.recordAnchorSample(pendingFluidProbe.engineAnchor, dt)
   pendingFluidProbe.timer = pendingFluidProbe.timer - dt
   if pendingFluidProbe.timer > 0 then return end
 
@@ -64,14 +68,24 @@ local function updatePendingFluidProbe(dt, damageSnapshot)
   if shouldSend then
     local pos = pendingFluidProbe.pos
     local vel = pendingFluidProbe.vel
+    motionEvidence.recordAnchorSample(pendingFluidProbe.engineAnchor, 0, true)
+    local anchorEvidence = motionEvidence.sampleAnchor(pendingFluidProbe.engineAnchor)
+    local anchorEndPos = anchorEvidence and anchorEvidence.endPos or pos
+    local pathPositions = motionEvidence.representativePathPositions(pendingFluidProbe.engineAnchor, 3)
+    local firstPathPos = pathPositions[1] or pos
+    local middlePathPos = pathPositions[2] or anchorEndPos
+    local finalPathPos = pathPositions[3] or anchorEndPos
     local didQueue = queueCollisionEvent(
       "onVehicleFluidDamage",
-      "%d, %.3f, %.3f, %.3f, %.3f, %.3f, %.3f, %.3f, %.3f",
+      "%d, %.3f, %.3f, %.3f, %.3f, %.3f, %.3f, %.3f, %.3f, %.3f, %.3f, %.3f, %.3f, %.3f, %.3f, %.3f, %.3f, %.3f",
       util.vehicleId(),
       pos.x, pos.y, pos.z,
       vel.x, vel.y, vel.z,
       pendingFluidProbe.intensity,
-      engineDamageSeverity
+      engineDamageSeverity,
+      firstPathPos.x, firstPathPos.y, firstPathPos.z,
+      middlePathPos.x, middlePathPos.y, middlePathPos.z,
+      finalPathPos.x, finalPathPos.y, finalPathPos.z
     )
     if didQueue then
       pendingFluidProbe.lastSentDamage = engineDamageSeverity

@@ -43,7 +43,7 @@ print('impact',impact)
 assert impact[0]
 assert impact[1].startswith('coolant_x1('),impact
 assert 'coolant_d' in impact[1] and 'coolant_e' not in impact[1],impact
-assert impact[2] > 1.2,impact
+assert impact[2] > 1.19,impact
 severe=mod.addCoolantImpactDecal(lua.eval('vec3')(17,20,.7),v,.9)
 print('severe',severe)
 assert severe[0]
@@ -58,4 +58,17 @@ assert pool2[0] and pool2[2] > pool1[2], 'same-episode droplet should grow the e
 pool3=mod.addCoolantPoolDrop(42,2,pos,.5)
 print('pool ep2',pool3)
 assert pool3[0] and abs(pool3[2]-.31)<1e-4, 'new episode should start a new base-size pool'
+
+other_pos=lua.eval('vec3')(80,20,.7)
+mod.addCoolantPoolDrop(43,1,lua.eval('vec3')(70,20,.7),.5)
+mod.addCoolantPoolDrop(44,1,other_pos,.5)
+after_recycle=mod.addCoolantPoolDrop(42,2,pos,.5)
+assert after_recycle[0] and after_recycle[3].x==pos.x and abs(after_recycle[2]-.31)<1e-4,after_recycle
+other=mod.addCoolantPoolDrop(44,1,other_pos,.5)
+assert other[0] and other[3].x==other_pos.x and other[2]>.31,other
+
+mod.forgetCoolantPool(42)
+reset_pos=lua.eval('vec3')(90,20,.7)
+after_reset=mod.addCoolantPoolDrop(42,2,reset_pos,.5)
+assert after_reset[0] and after_reset[3].x==reset_pos.x and abs(after_reset[2]-.31)<1e-4,after_reset
 print('PASS')

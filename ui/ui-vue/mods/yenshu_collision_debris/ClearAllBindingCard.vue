@@ -20,7 +20,7 @@
       </div>
     </section>
 
-    <ExperimentalFeaturesCard />
+    <LifetimeSettingsCard />
     <SettingsActionsCard />
   </div>
 </template>
@@ -31,7 +31,7 @@
 
 import { BngBinding, BngButton, BngCardHeading } from "@/common/components/base"
 import { useRouter } from "vue-router"
-import ExperimentalFeaturesCard from "./ExperimentalFeaturesCard.vue"
+import LifetimeSettingsCard from "./LifetimeSettingsCard.vue"
 import SettingsActionsCard from "./SettingsActionsCard.vue"
 
 const router = useRouter()
@@ -42,12 +42,22 @@ function openControls() {
 </script>
 
 <style lang="scss" scoped>
+:global(.layout-menu .menu-screen .menu-content .menu-content-card:not(.menu-content-card-2):has(.controls-card)) {
+  width: clamp(36rem, 48vw, 56rem) !important;
+  max-width: min(100%, 54vw);
+}
+
 .controls-card {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
-  padding: 0.5rem 0.55rem;
+  gap: 0.75rem;
+  padding: 0.55rem;
   color: var(--bng-off-white);
+
+  > section + section {
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    padding-top: 0.65rem;
+  }
 }
 
 .input-bindings-card {
@@ -80,7 +90,11 @@ function openControls() {
 
 .open-controls {
   align-self: flex-end;
-  margin-top: 0.1rem;
+  margin: 0.1rem 0 0;
+  min-height: 1.9rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.88rem;
+  line-height: 1.2;
 }
 
 .setting-copy {
@@ -89,14 +103,14 @@ function openControls() {
 
 strong {
   display: block;
-  font-size: 0.93em;
-  line-height: 1.15;
+  font-size: 0.95rem;
+  line-height: 1.2;
 }
 
 .description {
-  margin-top: 0.1rem;
-  color: var(--bng-cool-gray-300);
-  font-size: 0.82em;
-  line-height: 1.2;
+  margin-top: 0.2rem;
+  color: var(--bng-cool-gray-200, var(--bng-off-white));
+  font-size: 0.84rem;
+  line-height: 1.3;
 }
 </style>

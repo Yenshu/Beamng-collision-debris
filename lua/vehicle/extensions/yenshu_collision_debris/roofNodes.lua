@@ -37,8 +37,7 @@ local function buildCandidates()
   local entries = {}
   local minZ, maxZ = math.huge, -math.huge
   for key, node in pairs(v.data.nodes) do
-    local nodeId = type(node) == "table" and util.normalizeNodeId(node.cid) or nil
-    if not nodeId then nodeId = util.normalizeNodeId(key) end
+    local nodeId = util.nodeIdFromNodeData(key, node)
     local pos = type(node) == "table" and node.pos or nil
     if nodeId and pos and type(pos.z) == "number" and not wheelNodes[nodeId]
       and node.collision ~= false and node.staticCollision ~= false then
@@ -108,7 +107,7 @@ local function scanCandidateNode(candidate, vehPos)
   if cached ~= nil then return cached or nil end
 
   local result = false
-  local relPos = obj:getNodePosition(candidate.id)
+  local relPos = util.getRelativeNodePosition(candidate.id)
   if relPos then
     result = {
       x = vehPos.x + relPos.x,

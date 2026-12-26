@@ -44,9 +44,9 @@ local M = {
     -- Medium car-part chunks and shards that fly off on impact.
     -- Panel/bumper materials use per-instance vehicle paint tinting.
     medium = {
-      poolSize = 28,
+      poolSize = 56,
       minPiecesPerImpact = 1,
-      maxPiecesPerImpact = 4,
+      maxPiecesPerImpact = 8,
       minIntensity = 0.2,
       bounceRestitution = 0.26,
       bounceFriction = 0.52,

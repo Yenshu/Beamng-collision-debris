@@ -1,5 +1,5 @@
 <template>
-  <div class="lifetime-settings-card">
+  <section class="lifetime-settings-card">
     <BngCardHeading type="ribbon">Effect lifetimes</BngCardHeading>
 
     <div class="settings-list">
@@ -17,7 +17,7 @@
       />
     </div>
     <div v-if="settingsError" class="settings-error">{{ settingsError }}</div>
-  </div>
+  </section>
 </template>
 
 <script setup>
@@ -81,24 +81,25 @@ async function saveLifetimeSetting(key, value) {
 
 async function applyCategorySetting(group, value) {
   const numericValue = Number(value)
-  if (!Number.isFinite(numericValue)) return
+  if (!Number.isFinite(numericValue) || group.entries.length === 0) return
 
+  const expectedRevision = settingsRevision.value
+  const updates = group.entries.map(meta => `[${JSON.stringify(meta.key)}]=${numericValue}`).join(", ")
   saving.value = true
   settingsError.value = ""
-  let successCount = 0
-  let unsavedCount = 0
-  for (const meta of group.entries) {
-    const result = await writeLifetimeSetting(meta.key, numericValue)
-    if (result.success) {
-      successCount += 1
-      if (!result.saved) unsavedCount += 1
+  const state = await runLua(`yenshu_collision_debris and yenshu_collision_debris.uiSetLifetimes and yenshu_collision_debris.uiSetLifetimes({${updates}}, ${expectedRevision}) or nil`)
+  if (settingsRevision.value === expectedRevision) {
+    if (state?.success && state.settings) {
+      const accepted = { ...lifetimeSettings.value }
+      for (const meta of group.entries) {
+        const acceptedValue = Number(state.settings[meta.key])
+        if (Number.isFinite(acceptedValue)) accepted[meta.key] = acceptedValue
+      }
+      lifetimeSettings.value = accepted
+      if (!state.saved) settingsError.value = "Applied for this session, but the category settings could not be saved."
+    } else if (state?.reason !== "settings_reset") {
+      settingsError.value = "The category settings could not be applied."
     }
-  }
-
-  if (successCount === group.entries.length) {
-    if (unsavedCount > 0) settingsError.value = "Applied for this session, but some settings could not be saved."
-  } else {
-    settingsError.value = "Some category settings could not be applied."
   }
   saving.value = false
 }
@@ -140,27 +141,23 @@ onUnmounted(() => {
 </script>
 
 <style lang="scss" scoped>
-
-/* Mod pause cards cannot receive layout classes directly; this mirrors the reference-mod host-width pattern. */
-:global(.layout-menu .menu-screen .menu-content .menu-content-card.menu-content-card-2:has(.lifetime-settings-card)) {
-  width: clamp(28rem, 32vw, 42rem) !important;
-}
 .lifetime-settings-card {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
-  padding: 0.5rem 0.55rem;
+  gap: 0.65rem;
+  padding: 0;
   color: var(--bng-off-white);
 }
 
 .settings-list {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.65rem;
+  min-width: 0;
 }
 
 .settings-error {
   color: var(--bng-add-red-400);
-  font-size: 0.9em;
+  font-size: 0.84rem;
 }
 </style>

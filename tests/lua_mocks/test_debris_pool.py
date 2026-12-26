@@ -39,7 +39,7 @@ emitters=one(lua.execute('return require("ge/extensions/yenshu/collision/debris/
 state=one(lua.execute('return require("ge/extensions/yenshu/collision/debris/debrisState")'))
 counts=mod.init(config.debris)
 print('init counts',counts)
-assert list(counts)==[28,12,220,48],counts
+assert list(counts)==[56,12,220,48],counts
 shape_presence=lua.eval('''(function(s)
  local found={metal=false,plastic=false,scrap=false}
  for _,e in ipairs(s.mediumPool) do

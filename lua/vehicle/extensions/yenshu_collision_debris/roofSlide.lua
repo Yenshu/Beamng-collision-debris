@@ -104,7 +104,7 @@ local function scanRoofSlide()
   if not candidates or #candidates == 0 then return end
 
   local vx, vy = getVelocity()
-  local horizontalSpeed = math.sqrt(vx * vx + vy * vy)
+  local horizontalSpeed = util.planarSpeedXY(vx, vy)
   if horizontalSpeed < ROOF_MIN_SPEED then
     resetLanes()
     return
@@ -137,9 +137,9 @@ local function scanRoofSlide()
         local dy = contact.y - lane.lastY
         local segmentLengthSq = dx * dx + dy * dy
         if segmentLengthSq >= ROOF_MIN_SEGMENT_LENGTH * ROOF_MIN_SEGMENT_LENGTH then
-          local speedFactor = math.max(0, math.min(1, horizontalSpeed / 18.0))
-          local pressureFactor = math.max(0, math.min(1, (ROOF_CONTACT_MAX - contact.clearance) / (ROOF_CONTACT_MAX - ROOF_CONTACT_MIN)))
-          local intensity = math.max(0.3, math.min(1.0, 0.35 + speedFactor * 0.4 + pressureFactor * 0.25))
+          local speedFactor = util.clampUnitRange(horizontalSpeed / 18.0)
+          local pressureFactor = util.clampUnitRange((ROOF_CONTACT_MAX - contact.clearance) / (ROOF_CONTACT_MAX - ROOF_CONTACT_MIN))
+          local intensity = util.clampRange(0.35 + speedFactor * 0.4 + pressureFactor * 0.25, 0.3, 1.0)
           local width = 0.42 + pressureFactor * 0.10
           local surfaceMaterialId1, surfaceMaterialId2 = surfaceEvidence.getContactSurfaceMaterial(contact)
           segmentArgs[#segmentArgs + 1] = string.format(

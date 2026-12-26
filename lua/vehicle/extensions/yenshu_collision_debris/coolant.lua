@@ -11,7 +11,7 @@ local util = require("vehicle/extensions/yenshu_collision_debris/util")
 local radiatorStatus = require("vehicle/extensions/yenshu_collision_debris/radiatorStatus")
 local radiatorPosition = require("vehicle/extensions/yenshu_collision_debris/radiatorPosition")
 
-local clamp01 = util.clamp01
+local clampUnitRange = util.clampUnitRange
 local queueCollisionEvent = util.queueCollisionEvent
 
 local RADIATOR_SCAN_INTERVAL = 0.1
@@ -38,14 +38,14 @@ local recentImpactTimer = 0
 
 local function queueCoolantBreak(pos, vel, severity, impactIntensity)
   local speed = vel and vel:length() or 0
-  local damageSeverity = clamp01(severity or 0)
+  local damageSeverity = clampUnitRange(severity or 0)
   local crashIntensity
   if impactIntensity ~= nil then
-    crashIntensity = clamp01(impactIntensity)
+    crashIntensity = clampUnitRange(impactIntensity)
   else
-    crashIntensity = clamp01(math.min(1.0, speed / 25.0))
+    crashIntensity = clampUnitRange(speed / 25.0)
   end
-  local impactSeverity = clamp01(damageSeverity + crashIntensity * (1.0 - damageSeverity) * 0.5)
+  local impactSeverity = clampUnitRange(damageSeverity + crashIntensity * (1.0 - damageSeverity) * 0.5)
   local queued = queueCollisionEvent(
     "onVehicleCoolantBreak",
     "%d, %.3f, %.3f, %.3f, %.3f, %.3f, %.3f, %.3f",
@@ -70,8 +70,8 @@ local function queueCoolantPool(pos, severity)
   )
 end
 
-local function queueCoolantPoolStop()
-  return queueCollisionEvent("onVehicleCoolantPoolStop", "%d", util.vehicleId())
+local function queueCoolantPoolStop(reset)
+  return queueCollisionEvent("onVehicleCoolantPoolStop", reset and "%d, true" or "%d", util.vehicleId())
 end
 
 local function updateCoolantMonitor(dt, damageSnapshot)
@@ -153,7 +153,7 @@ M.getWorldPosition = radiatorPosition.getWorldPosition
 M.queueBreak = queueCoolantBreak
 
 function M.recordImpact(intensity)
-  local clampedIntensity = clamp01(intensity or 0)
+  local clampedIntensity = clampUnitRange(intensity or 0)
   recentImpactIntensity = recentImpactTimer > 0 and math.max(recentImpactIntensity, clampedIntensity) or clampedIntensity
   recentImpactTimer = RECENT_IMPACT_WINDOW
 end
@@ -180,6 +180,7 @@ function M.getState()
 end
 
 function M.reset()
+  queueCoolantPoolStop(true)
   radiatorScanTimer = 0
   radiatorTimingAccumulator = 0
   radiatorMonitorInitialized = false

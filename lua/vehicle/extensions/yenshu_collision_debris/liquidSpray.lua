@@ -11,6 +11,7 @@ local M = { experimental = true }
 local util = require("vehicle/extensions/yenshu_collision_debris/util")
 local nodeCollisionEvents = require("vehicle/extensions/yenshu_collision_debris/nodeCollisionEvents")
 local radiatorPosition = require("vehicle/extensions/yenshu_collision_debris/radiatorPosition")
+local motionEvidence = require("vehicle/extensions/yenshu_collision_debris/motionEvidence")
 
 local PARTICLE_OIL_SPRAY = 4177
 local PARTICLE_COOLANT_SPRAY = 4178
@@ -25,21 +26,10 @@ local graphicsTime = 0
 local enabled = false
 local wheelNodeIds = nil
 
-local function currentTime()
-  if obj and obj.getSimTime then
-    local simTime = obj:getSimTime()
-    if tonumber(simTime) then return simTime end
-  end
-  return graphicsTime
-end
-
-local function copyVector(v)
-  if not v or not tonumber(v.x) or not tonumber(v.y) or not tonumber(v.z) then return nil end
-  return vec3(v.x, v.y, v.z)
-end
+local simulationTime = util.simulationTime
 
 local function normalizedVector(v)
-  if not v or not tonumber(v.x) or not tonumber(v.y) or not tonumber(v.z) then return nil end
+  if not util.validWorldPos(v) then return nil end
   local lengthSq = v.x * v.x + v.y * v.y + v.z * v.z
   if lengthSq < 0.000001 then return nil end
   local invLength = 1 / math.sqrt(lengthSq)
@@ -61,36 +51,7 @@ local function emitAtNode(nodeId, direction, vel, spawnSpread, particleType, cou
   return pcall(obj.addParticleVelWidthTypeCount, obj, nodeId, direction, vel, 1, spawnSpread, particleType, count)
 end
 
-local function nearestEngineNodeId(referencePos)
-  if not referencePos or not tonumber(referencePos.x) or not tonumber(referencePos.y) or not tonumber(referencePos.z) then return nil end
-  local bestNodeId = nil
-  local bestDistanceSq = math.huge
-
-  local function considerNode(rawNodeId)
-    local nodeId = util.normalizeNodeId(rawNodeId)
-    if not nodeId then return end
-    local pos = util.getAbsoluteNodePosition(nodeId)
-    if not pos or not tonumber(pos.x) or not tonumber(pos.y) or not tonumber(pos.z) then return end
-    local dx = pos.x - referencePos.x
-    local dy = pos.y - referencePos.y
-    local dz = pos.z - referencePos.z
-    local distanceSq = dx * dx + dy * dy + dz * dz
-    if distanceSq < bestDistanceSq then
-      bestDistanceSq = distanceSq
-      bestNodeId = nodeId
-    end
-  end
-
-  for _, engine in ipairs(util.collectCombustionEngines()) do
-    if type(engine.engineBlockNodes) == "table" then
-      for _, nodeId in pairs(engine.engineBlockNodes) do
-        considerNode(nodeId)
-      end
-    end
-    considerNode(engine.engineNodeID)
-  end
-  return bestNodeId
-end
+local nearestEngineNodeId = motionEvidence.nearestEngineNodeId
 
 local function emitPulse(burst)
   local spawnSpread = 0.025 + burst.intensity * 0.02
@@ -144,10 +105,10 @@ function M.recordNodeCollision(nodeId, _pos, normal, nodeVel, perpendicularVel, 
   local impactSpeed = tonumber(perpendicularVel) or 0
   if impactSpeed < MIN_PERPENDICULAR_SPEED then return false end
   if impactSpeed <= penetrationVelocityGate(depth) then return false end
-  if currentTime() < nextCollisionTime then return false end
+  if simulationTime(graphicsTime) < nextCollisionTime then return false end
 
   local direction = normalizedVector(normal)
-  local vel = copyVector(nodeVel)
+  local vel = util.copyVector(nodeVel)
   if not direction or not vel then return false end
   -- Contact normals point opposite the outward liquid splash direction.
   -- Keep tangential vehicle motion, but remove inherited motion into the
@@ -155,9 +116,9 @@ function M.recordNodeCollision(nodeId, _pos, normal, nodeVel, perpendicularVel, 
   local splashVelocity = surfaceTangentialVelocity(vel, direction)
   direction = -direction
 
-  local intensity = util.clamp01(impactSpeed / IMPACT_SPEED_FOR_FULL_INTENSITY)
+  local intensity = util.clampUnitRange(impactSpeed / IMPACT_SPEED_FOR_FULL_INTENSITY)
   startBurst(nodeId, direction, splashVelocity, intensity)
-  nextCollisionTime = currentTime() + COLLISION_COOLDOWN
+  nextCollisionTime = simulationTime(graphicsTime) + COLLISION_COOLDOWN
   return true
 end
 

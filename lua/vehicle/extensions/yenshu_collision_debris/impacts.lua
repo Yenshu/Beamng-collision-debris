@@ -78,8 +78,8 @@ local function recordBeamImpact(beamId, weightEnergy, isBreak)
 
   if not pending then
     pending = {
-      posSum = vec3(pos.x, pos.y, pos.z),
-      velSum = vec3(vel.x, vel.y, vel.z),
+      posSum = util.copyVector(pos),
+      velSum = util.copyVector(vel),
       count = 1,
       brokenCount = isBreak and 1 or 0,
       totalEnergy = weightEnergy,
@@ -117,7 +117,7 @@ local function flushPendingImpact()
   local avgPos = pending.posSum * invCount
   local avgVel = pending.velSum * invCount
   local energyIntensity = pending.totalEnergy / ENERGY_FOR_MAX_INTENSITY
-  local speedIntensity = math.max(0, math.min(1, (pending.peakSpeed - MIN_IMPACT_SPEED) / 18.0))
+  local speedIntensity = util.clampUnitRange((pending.peakSpeed - MIN_IMPACT_SPEED) / 18.0)
   local intensity = math.min(MAX_INTENSITY, math.max(0.15, energyIntensity, speedIntensity))
 
   emitImpactParticles(pending.peakNode1, pending.peakNode2, pending.peakSpeed, intensity)

@@ -1,12 +1,12 @@
-# BeamNG Repository submission — Collision Debris 0.4.7
+# BeamNG Repository submission — Collision Debris 0.4.9
 
 Copy these details into the BeamNG Repository upload form. This file is source-side metadata only; it is intentionally not included in the mod zip.
 
 ## Identity
 
 - **Resource title:** `Collision Debris Release`
-- **Version:** `0.4.7`
-- **Displayed name:** `Collision Debris Release 0.4.7` — the Repository appends the version after the title, so do not duplicate `0.4.7` inside the title.
+- **Version:** `0.4.9`
+- **Displayed name:** `Collision Debris Release 0.4.9` — the Repository appends the version after the title, so do not duplicate `0.4.9` inside the title.
 - **Zip filename:** `yenshu_collision_debris.zip` — keep this stable across updates; do not add the version to the filename.
 - **Resource icon:** `repository/icon.png` — prepared at exactly 96×96 from the validated warning-sign artwork; `repository/icon_source.png` is the higher-resolution source.
 - **License:** `Mozilla Public License 2.0 (MPL-2.0)` — copyright `Yenshu`; mention this in the overview/license field if the form provides one.

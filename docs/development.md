@@ -33,6 +33,18 @@ Run the regression suite:
 python3 tests/run_lua_mocks.py
 ```
 
+## Lint
+
+Pull-request CI lints the packaged Lua code with Luacheck and the Vue/JavaScript UI with ESLint. Locally, after installing the respective tools, run:
+
+```bash
+luacheck lua scripts
+npm ci
+npm run lint
+```
+
+BeamNG-provided runtime globals are declared in `.luacheckrc`; Vue lint rules live in `eslint.config.js`.
+
 ## Package
 
 Build the release zip and separate development test-harness zip:

@@ -5,19 +5,14 @@
 
 local M = {}
 
+local util = require("vehicle/extensions/yenshu_collision_debris/util")
 local nodeCollisionEvents = require("vehicle/extensions/yenshu_collision_debris/nodeCollisionEvents")
 
 local surfaceEvidence = {}
 local graphicsTime = 0
 
-local function getSimulationTime()
-  if obj.getSimTime then return obj:getSimTime() or 0 end
-  return graphicsTime
-end
-
 local function storeSurfaceEvidence(nodeId, pos, materialId1, materialId2)
-  local posType = type(pos)
-  if type(nodeId) ~= "number" or (posType ~= "table" and posType ~= "cdata" and posType ~= "userdata") or type(pos.x) ~= "number" then return false end
+  if type(nodeId) ~= "number" or not util.validWorldPos(pos) then return false end
   if type(materialId1) ~= "number" or type(materialId2) ~= "number" or materialId1 < 2 or materialId2 < 2 then return false end
 
   local evidence = surfaceEvidence[nodeId]
@@ -27,7 +22,7 @@ local function storeSurfaceEvidence(nodeId, pos, materialId1, materialId2)
   end
   evidence.materialId1 = materialId1
   evidence.materialId2 = materialId2
-  evidence.time = getSimulationTime()
+  evidence.time = util.simulationTime(graphicsTime)
   evidence.x = pos.x or 0
   evidence.y = pos.y or 0
   evidence.z = pos.z or 0
@@ -41,7 +36,7 @@ end
 nodeCollisionEvents.registerListener(recordSurfaceEvidence)
 
 function M.getContactSurfaceMaterial(contact)
-  local now = getSimulationTime()
+  local now = util.simulationTime(graphicsTime)
   local exact = surfaceEvidence[contact.id]
   if exact and now - exact.time <= 0.15 then
     local dx = exact.x - contact.x

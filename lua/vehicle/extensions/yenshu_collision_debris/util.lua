@@ -5,8 +5,12 @@
 
 local M = {}
 
-local function clamp01(value)
-  return math.max(0, math.min(1, value or 0))
+local function clampRange(value, minVal, maxVal)
+  return math.max(minVal, math.min(maxVal, value))
+end
+
+local function clampUnitRange(value)
+  return clampRange(value or 0, 0, 1)
 end
 
 local function addEvidence(evidence, text)
@@ -60,12 +64,42 @@ local function collectBeamDeformGroups(target, beam)
   end
 end
 
+local function copyVector(value)
+  if not value or not tonumber(value.x) or not tonumber(value.y) or not tonumber(value.z) then return nil end
+  return vec3(value.x, value.y, value.z)
+end
+
+local function validWorldPos(pos)
+  return pos and tonumber(pos.x) and tonumber(pos.y) and tonumber(pos.z)
+end
+
+local function simulationTime(fallbackTime)
+  if obj and obj.getSimTime then
+    local simTime = obj:getSimTime()
+    if tonumber(simTime) then return simTime end
+  end
+  return fallbackTime or 0
+end
+
+local function planarSpeedXY(x, y)
+  x = tonumber(x) or 0
+  y = tonumber(y) or 0
+  return math.sqrt(x * x + y * y)
+end
+
 local function normalizeNodeId(value)
   local nodeId = tonumber(value)
   if nodeId and nodeId >= 0 and nodeId % 1 == 0 then
     return nodeId
   end
   return nil
+end
+
+local function nodeIdFromNodeData(key, node)
+  if type(node) == "table" then
+    return normalizeNodeId(node.cid) or normalizeNodeId(key)
+  end
+  return normalizeNodeId(key)
 end
 
 local function nodeIdFromListEntry(key, value)
@@ -139,8 +173,8 @@ local function scanPhysicalPartDamage(evidence, excludedWords, matchesPart)
         end
       end
 
-      if not excluded and matchesPart(text) then
-        local partSeverity = clamp01(damage)
+      if not excluded and matchesPart(text, string.lower(partName), string.lower(tostring(partPath))) then
+        local partSeverity = clampUnitRange(damage)
         severity = math.max(severity, partSeverity)
         if partSeverity >= 0.03 then
           local label = partName ~= "" and partName or tostring(partPath)
@@ -168,15 +202,21 @@ local function queueCollisionEvent(eventName, argFormat, ...)
   return true
 end
 
+local function getRelativeNodePosition(nodeId)
+  if not nodeId or not obj then return nil end
+  if obj.getNodePosition then
+    return obj:getNodePosition(nodeId)
+  end
+  if obj.getNodePositionRelative then
+    return obj:getNodePositionRelative(nodeId)
+  end
+  return nil
+end
+
 local function getNodeWorldPosition(nodeId)
   if not nodeId or not obj then return nil end
   local vehPos = obj:getPosition()
-  local relPos
-  if obj.getNodePosition then
-    relPos = obj:getNodePosition(nodeId)
-  elseif obj.getNodePositionRelative then
-    relPos = obj:getNodePositionRelative(nodeId)
-  end
+  local relPos = getRelativeNodePosition(nodeId)
   if not vehPos or not relPos then return nil end
   return vehPos + relPos
 end
@@ -198,6 +238,31 @@ local function getAbsoluteNodePosition(nodeId)
     if ok and pos then return pos end
   end
   return getNodeWorldPosition(nodeId)
+end
+
+local function nearestNodeId(referencePos, nodeIds)
+  if not validWorldPos(referencePos) or type(nodeIds) ~= "table" then return nil end
+  local bestNodeId = nil
+  local bestDistanceSq = math.huge
+
+  for key, value in pairs(nodeIds) do
+    local nodeId = nodeIdFromListEntry(key, value)
+    if nodeId then
+      local pos = getAbsoluteNodePosition(nodeId)
+      if validWorldPos(pos) then
+        local dx = pos.x - referencePos.x
+        local dy = pos.y - referencePos.y
+        local dz = pos.z - referencePos.z
+        local distanceSq = dx * dx + dy * dy + dz * dz
+        if distanceSq < bestDistanceSq then
+          bestDistanceSq = distanceSq
+          bestNodeId = nodeId
+        end
+      end
+    end
+  end
+
+  return bestNodeId
 end
 
 local cachedCombustionEngines = nil
@@ -233,19 +298,27 @@ local function collectCombustionEngines()
 end
 
 M.collectCombustionEngines = collectCombustionEngines
-M.clamp01 = clamp01
+M.clampRange = clampRange
+M.clampUnitRange = clampUnitRange
 M.addEvidence = addEvidence
 M.containsToken = containsToken
 M.collectBeamDeformGroups = collectBeamDeformGroups
+M.copyVector = copyVector
+M.validWorldPos = validWorldPos
+M.simulationTime = simulationTime
+M.planarSpeedXY = planarSpeedXY
 M.normalizeNodeId = normalizeNodeId
+M.nodeIdFromNodeData = nodeIdFromNodeData
 M.nodeIdFromListEntry = nodeIdFromListEntry
 M.addNodeIdToSet = addNodeIdToSet
 M.collectWheelNodeIds = collectWheelNodeIds
 M.scanPhysicalPartDamage = scanPhysicalPartDamage
 M.vehicleId = vehicleId
 M.queueCollisionEvent = queueCollisionEvent
+M.getRelativeNodePosition = getRelativeNodePosition
 M.getNodeWorldPosition = getNodeWorldPosition
 M.getNodeVelocity = getNodeVelocity
 M.getAbsoluteNodePosition = getAbsoluteNodePosition
+M.nearestNodeId = nearestNodeId
 
 return M

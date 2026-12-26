@@ -9,7 +9,7 @@ local M = {}
 
 local util = require("vehicle/extensions/yenshu_collision_debris/util")
 
-local clamp01 = util.clamp01
+local clampUnitRange = util.clampUnitRange
 local addEvidence = util.addEvidence
 local containsToken = util.containsToken
 local collectCombustionEngines = util.collectCombustionEngines
@@ -17,8 +17,9 @@ local collectCombustionEngines = util.collectCombustionEngines
 local ENGINE_PART_EXCLUSIONS = { "exhaust", "muffler", "catalytic", "intake", "mount", "cover", "bay", "support", "brace" }
 
 local function getPhysicalEnginePartDamage(evidence)
-  return util.scanPhysicalPartDamage(evidence, ENGINE_PART_EXCLUSIONS, function(text)
-    return containsToken(text, "engine") or containsToken(text, "oilpan") or containsToken(text, "oil pan")
+  return util.scanPhysicalPartDamage(evidence, ENGINE_PART_EXCLUSIONS, function(_, partName)
+    if partName == "" or partName == "unknown" then return false end
+    return containsToken(partName, "engine") or containsToken(partName, "oilpan") or containsToken(partName, "oil pan")
   end)
 end
 
@@ -46,7 +47,8 @@ local ENGINE_DAMAGE_WEIGHTS = {
 
 local function damageValueSeverity(value, weight)
   if type(value) == "number" then
-    return math.max(weight, clamp01(value))
+    if value <= 0 then return 0 end
+    return clampUnitRange(value)
   end
   if value then return weight end
   return 0
@@ -74,9 +76,17 @@ local function scanDamageTrackerEvidence(severity, evidence, damageSnapshot)
   end
 
   local powertrainEntries = type(damageSnapshot) == "table" and damageSnapshot.powertrain or nil
-  if type(powertrainEntries) == "table" and powertrainEntries.mainEngine then
-    severity = math.max(severity, 0.65)
-    addEvidence(evidence, "tracker.powertrain.mainEngine")
+  if type(powertrainEntries) == "table" then
+    local mainEngineDamage = powertrainEntries.mainEngine
+    if type(mainEngineDamage) == "number" then
+      if mainEngineDamage > 0 then
+        severity = math.max(severity, clampUnitRange(mainEngineDamage))
+        addEvidence(evidence, "tracker.powertrain.mainEngine=" .. string.format("%.2f", mainEngineDamage))
+      end
+    elseif mainEngineDamage then
+      severity = math.max(severity, 0.65)
+      addEvidence(evidence, "tracker.powertrain.mainEngine")
+    end
   end
   return severity
 end
@@ -91,7 +101,7 @@ local function getEngineDamageSeverity(damageSnapshot)
     if engine.getPartCondition then
       local ok, integrity = pcall(function() return engine:getPartCondition() end)
       if ok and type(integrity) == "number" then
-        local partSeverity = clamp01(1.0 - integrity)
+        local partSeverity = clampUnitRange(1.0 - integrity)
         severity = math.max(severity, partSeverity)
         if partSeverity > 0.03 then
           addEvidence(evidence, "engine" .. tostring(index) .. ".integrity=" .. string.format("%.2f", integrity))
@@ -127,7 +137,7 @@ local function getEngineDamageSeverity(damageSnapshot)
           if type(value) == "number" then
             local keyName = string.lower(tostring(key))
             if string.find(keyName, "oil", 1, true) and string.find(keyName, "leak", 1, true) then
-              local leakSeverity = clamp01(value * 2.0)
+              local leakSeverity = clampUnitRange(value * 2.0)
               severity = math.max(severity, leakSeverity)
               if leakSeverity > 0.03 then
                 addEvidence(evidence, "thermal." .. tostring(key) .. "=" .. string.format("%.3f", value))
@@ -142,7 +152,7 @@ local function getEngineDamageSeverity(damageSnapshot)
   if #evidence == 0 then
     evidence[1] = "none"
   end
-  return clamp01(severity), table.concat(evidence, ",")
+  return clampUnitRange(severity), table.concat(evidence, ",")
 end
 
 

@@ -8,7 +8,7 @@ local M = {}
 local util = require("vehicle/extensions/yenshu_collision_debris/util")
 local wheelIdentity = require("vehicle/extensions/yenshu_collision_debris/wheelIdentity")
 
-local clamp01 = util.clamp01
+local clampUnitRange = util.clampUnitRange
 local getAbsoluteNodePosition = util.getAbsoluteNodePosition
 local getWheelCorner = wheelIdentity.getWheelCorner
 local wheelCornerToken = wheelIdentity.wheelCornerToken
@@ -34,10 +34,8 @@ local function getPhysicalWheelPartDamage(corner, evidence)
       local partPathLower = string.lower(tostring(partPath))
       local partText = partName .. " " .. partPathLower
       if wheelIdentity.isWheelishPartName(partText) and wheelCornerToken(partText) == corner and entry.damage >= 0.25 then
-        damage = math.max(damage, clamp01(entry.damage))
-        if #evidence < 8 then
-          evidence[#evidence + 1] = "part." .. tostring(entry.name or partPath) .. "=" .. string.format("%.2f", entry.damage)
-        end
+        damage = math.max(damage, clampUnitRange(entry.damage))
+        util.addEvidence(evidence, "part." .. tostring(entry.name or partPath) .. "=" .. string.format("%.2f", entry.damage))
       end
     end
   end
@@ -48,9 +46,9 @@ local function addShaftDamageResult(target, key, damage, evidenceText)
   if not key or key == "" then return end
   local existing = target[key]
   if not existing then
-    target[key] = { damage = clamp01(damage), evidence = evidenceText }
+    target[key] = { damage = clampUnitRange(damage), evidence = evidenceText }
   else
-    existing.damage = math.max(existing.damage, clamp01(damage))
+    existing.damage = math.max(existing.damage, clampUnitRange(damage))
     if evidenceText and evidenceText ~= "" and not string.find(existing.evidence, evidenceText, 1, true) then
       existing.evidence = existing.evidence .. "+" .. evidenceText
     end
@@ -88,7 +86,7 @@ local function getWheelShaftDamage()
       if device.getPartCondition then
         local ok, integrity = pcall(function() return device:getPartCondition() end)
         if ok and type(integrity) == "number" then
-          local integrityDamage = clamp01(1.0 - integrity)
+          local integrityDamage = clampUnitRange(1.0 - integrity)
           if integrityDamage > damage then damage = integrityDamage end
           if integrityDamage >= 0.03 then
             evidence[#evidence + 1] = "shaftIntegrity=" .. string.format("%.2f", integrity)
@@ -96,7 +94,7 @@ local function getWheelShaftDamage()
         end
       end
       if type(device.damageFrictionCoef) == "number" and device.damageFrictionCoef > 1.0 then
-        local frictionDamage = clamp01((device.damageFrictionCoef - 1.0) / 49.0)
+        local frictionDamage = clampUnitRange((device.damageFrictionCoef - 1.0) / 49.0)
         damage = math.max(damage, frictionDamage)
         evidence[#evidence + 1] = "shaftFriction=" .. string.format("%.2f", device.damageFrictionCoef)
       end
@@ -130,7 +128,7 @@ local function getDamageTrackerWheelAxleDamage(damageSnapshot)
       if isWheelConnection then
         local corner = wheelCornerToken(keyName)
         if corner then
-          local damage = type(value) == "number" and clamp01(value) or 1.0
+          local damage = type(value) == "number" and clampUnitRange(value) or 1.0
           addShaftDamageResult(byCorner, corner, damage, "tracker.powertrain." .. tostring(key))
         end
       end
@@ -202,7 +200,7 @@ local function getDamagedBrakeWheels(probe, damageSnapshot)
           key = tostring(wheel.name or wheel.cid or wheel.wheelID or index),
           name = tostring(wheel.name or index),
           pos = pos,
-          damage = clamp01(damage),
+          damage = clampUnitRange(damage),
           evidence = table.concat(evidence, ",")
         }
       end

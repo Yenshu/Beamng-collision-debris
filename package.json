@@ -1,0 +1,17 @@
+{
+  "name": "beamng-collision-debris-lint",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "lint": "eslint ui/ui-vue/mods/yenshu_collision_debris --max-warnings=0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.14.0",
+    "globals": "^17.15.1"
+  }
+}

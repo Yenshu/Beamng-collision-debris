@@ -4,7 +4,7 @@
 [![Latest release](https://img.shields.io/github/v/release/gimmick423/beamng-collision-debris)](https://github.com/gimmick423/beamng-collision-debris/releases)
 [![License: MPL 2.0](https://img.shields.io/badge/license-MPL--2.0-blue.svg)](LICENSE)
 
-Crash-aftermath effects for BeamNG.drive. Impacts can throw persistent glass, plastic, metal, and paint-tinted body fragments; severe crashes leave ground-impact damage marks; damaged engines, radiators, and brake hardware leave fluid spills; sliding bodywork leaves scrape marks; and inverted vehicles leave surface-aware roof-slide tracks. An optional experimental liquid-impact spray can emit visible oil and coolant droplets during strong collisions.
+Crash-aftermath effects for BeamNG.drive. Impacts can throw temporary glass, plastic, metal, and paint-tinted body fragments; severe crashes leave ground-impact damage marks; damaged engines, radiators, and brake hardware leave fluid spills; sliding bodywork leaves scrape marks; and inverted vehicles leave surface-aware roof-slide tracks. An optional experimental liquid-impact spray can emit visible oil and coolant droplets during strong collisions.
 
 ## Get started
 

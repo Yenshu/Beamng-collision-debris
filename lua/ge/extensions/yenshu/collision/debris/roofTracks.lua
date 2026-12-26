@@ -9,6 +9,7 @@ local M = {}
 
 local surface = require("ge/extensions/yenshu/collision/debris/groundSurface")
 local terrainSurface = require("ge/extensions/yenshu/collision/debris/terrainSurface")
+local geUtils = require("ge/extensions/yenshu/collision/debris/geUtils")
 
 local cfg = nil
 
@@ -92,8 +93,8 @@ function M.addSegment(sx, sy, sz, ex, ey, ez, width, intensity, paintColor, coll
   local entry = entries[nextIndex]
   nextIndex = (nextIndex % (cfg.maxSegments)) + 1
 
-  local clampedIntensity = math.max(0.2, math.min(1.0, intensity or 0.5))
-  local clampedWidth = math.max(0.22, math.min(0.60, width or 0.42))
+  local clampedIntensity = geUtils.clampRange(intensity or 0.5, 0.2, 1.0)
+  local clampedWidth = geUtils.clampRange(width or 0.42, 0.22, 0.60)
   local length = math.min(cfg.maxSegmentLength, travelled + (cfg.segmentOverlap))
   local paint = paintColor or { r = 0.62, g = 0.62, b = 0.62 }
 

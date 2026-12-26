@@ -52,7 +52,7 @@ local function buildPool(shapes, poolSize, prefix, params)
         maxScale = type(shapeSpec) == "table" and shapeSpec.maxScale or nil,
         paintTinted = type(shapeSpec) == "table" and shapeSpec.paintTinted or false,
         debrisKind = type(shapeSpec) == "table" and shapeSpec.debrisKind or nil,
-        pos = vec3(state.cfg.hiddenPosition.x, state.cfg.hiddenPosition.y, state.cfg.hiddenPosition.z),
+        pos = geUtils.copyVector(state.cfg.hiddenPosition),
         vel = vec3(0, 0, 0),
         rot = quat(0, 0, 0, 1),
         angVel = vec3(0, 0, 0),

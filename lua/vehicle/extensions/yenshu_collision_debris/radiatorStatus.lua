@@ -8,7 +8,7 @@ local M = {}
 
 local util = require("vehicle/extensions/yenshu_collision_debris/util")
 
-local clamp01 = util.clamp01
+local clampUnitRange = util.clampUnitRange
 local addEvidence = util.addEvidence
 local containsToken = util.containsToken
 local collectCombustionEngines = util.collectCombustionEngines
@@ -36,7 +36,7 @@ local function scanRadiatorDamageTrackerEvidence(evidence, damageSnapshot)
           local numeric = type(value) == "number" and value or nil
           if numeric ~= nil and numeric <= 0 then valid = false end
           if valid then
-            local entrySeverity = numeric and clamp01(math.max(0.35, numeric)) or 0.5
+            local entrySeverity = numeric and clampUnitRange(math.max(0.35, numeric)) or 0.5
             severity = math.max(severity, entrySeverity)
             addEvidence(evidence, "tracker." .. tostring(groupName) .. "." .. tostring(key) .. "=" .. tostring(value))
           end
@@ -65,7 +65,7 @@ local function getRadiatorStatus(damageSnapshot)
           local stateDamage = tonumber(state.radiatorDamage) or 0
           rawDamage = math.max(rawDamage, stateDamage)
           if stateDamage > 0 then
-            severity = math.max(severity, clamp01(stateDamage * 6.0))
+            severity = math.max(severity, clampUnitRange(stateDamage * 6.0))
             addEvidence(evidence, "radiator" .. tostring(index) .. ".damage=" .. string.format("%.4f", stateDamage))
           end
           local mass = tonumber(state.coolantMass)
@@ -74,7 +74,7 @@ local function getRadiatorStatus(damageSnapshot)
           end
         end
         if type(integrity) == "number" then
-          local integritySeverity = clamp01(1.0 - integrity)
+          local integritySeverity = clampUnitRange(1.0 - integrity)
           severity = math.max(severity, integritySeverity)
           if integritySeverity >= 0.03 then
             addEvidence(evidence, "radiator" .. tostring(index) .. ".integrity=" .. string.format("%.2f", integrity))
@@ -89,7 +89,7 @@ local function getRadiatorStatus(damageSnapshot)
       local rate = tonumber(thermalData.coolantLeakRateRadiator) or 0
       leakRate = math.max(leakRate, rate)
       if rate > 0.001 then
-        severity = math.max(severity, clamp01(rate / 0.6))
+        severity = math.max(severity, clampUnitRange(rate / 0.6))
         addEvidence(evidence, "radiator" .. tostring(index) .. ".leakRate=" .. string.format("%.3f", rate))
       end
     end
@@ -115,7 +115,7 @@ local function getRadiatorStatus(damageSnapshot)
 
   local broken = leakRate > 0.001 or radiatorLeakSignaled or (authoritative and rawDamage >= RADIATOR_LEAK_THRESHOLD) or (not authoritative and severity >= 0.05)
   local evidenceText = #evidence == 0 and "none" or table.concat(evidence, ",")
-  return clamp01(severity), broken, coolantMass, evidenceText, rawDamage, authoritative
+  return clampUnitRange(severity), broken, coolantMass, evidenceText, rawDamage, authoritative
 end
 
 

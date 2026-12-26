@@ -11,6 +11,7 @@ local state = require("ge/extensions/yenshu/collision/debris/debrisState")
 local objects = require("ge/extensions/yenshu/collision/debris/debrisObjects")
 local emitters = require("ge/extensions/yenshu/collision/debris/debrisEmitters")
 local physics = require("ge/extensions/yenshu/collision/debris/debrisPhysics")
+local geUtils = require("ge/extensions/yenshu/collision/debris/geUtils")
 
 M.init = objects.init
 
@@ -28,9 +29,11 @@ function M.spawnBurst(impactPos, impactVel, intensity, tintColor)
   local largeCount = 0
   local largeChance = 0
   if cfg.large and intensity >= (cfg.large.minIntensity or 0) then
-    largeChance = math.max(0, math.min(0.95,
-      (cfg.large.spawnChanceBase or 0) + intensity * (cfg.large.spawnChanceIntensity or 0)
-    ))
+    largeChance = geUtils.clampRange(
+      (cfg.large.spawnChanceBase or 0) + intensity * (cfg.large.spawnChanceIntensity or 0),
+      0,
+      0.95
+    )
     if math.random() < largeChance then
       largeCount = emitters.launchLarge(impactPos, impactVel, intensity, tintColor)
     end
@@ -51,7 +54,7 @@ function M.spawnGlassBurst(impactPos, impactVel, severity, kind)
     params[key] = value
   end
 
-  local clampedSeverity = math.max(0.15, math.min(1.0, severity or 0.5))
+  local clampedSeverity = geUtils.clampRange(severity or 0.5, 0.15, 1.0)
   if kind == "light" then
     params.minPiecesPerImpact = 3
     params.maxPiecesPerImpact = 6

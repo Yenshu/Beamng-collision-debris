@@ -19,7 +19,7 @@ from assetgen.decals_impact import generate_impact_decal
 from assetgen.decals_micro_debris import generate_micro_debris_decal
 from assetgen.decals_scratch import generate_scratch_decal
 from assetgen.meshes import generate_meshes
-from assetgen.particles import generate_liquid_droplet_sprite
+from assetgen.particles import generate_liquid_flare_sprites
 from assetgen.paths import DECALS_DIR, SHAPES_DIR
 
 
@@ -48,7 +48,7 @@ def main() -> None:
     generate_roof_scrape_track(DECALS_DIR / "roof_scrape_b.color.png", seed=331)
     for index, surface in enumerate(("dirt", "mud", "gravel", "grass", "sand", "snow", "ice")):
         generate_surface_roof_scrape(DECALS_DIR / f"roof_scrape_{surface}_b.color.png", surface, seed=340 + index)
-    generate_liquid_droplet_sprite(SHAPES_DIR.parent / "particles" / "yenshu_collision_debris" / "liquid_droplet_b.color.png")
+    generate_liquid_flare_sprites(SHAPES_DIR.parent / "particles" / "yenshu_collision_debris")
     print(f"Generated {len(list(SHAPES_DIR.glob('*.dae')))} DAE meshes in {SHAPES_DIR} and {len(list(DECALS_DIR.glob('*_b.color.png')))} PBR decal texture pairs in {DECALS_DIR}")
 
 

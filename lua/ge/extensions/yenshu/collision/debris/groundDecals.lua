@@ -8,6 +8,7 @@
 local M = {}
 
 local core = require("ge/extensions/yenshu/collision/debris/groundDecalCore")
+local geUtils = require("ge/extensions/yenshu/collision/debris/geUtils")
 
 local randRange = core.randRange
 local jitterPlanarDirection = core.jitterPlanarDirection
@@ -32,7 +33,7 @@ end
 
 local function oilKindsForIntensity(intensity)
   if intensity >= 0.78 then
-    return { "oil_c", "oil_d", "oil_d" }
+    return { "oil_d", "oil_medium", "oil_a" }
   end
   if intensity >= 0.52 then
     return { "oil_medium", "oil_a", "oil_b" }
@@ -85,6 +86,33 @@ local function placeDecalCluster(options)
   return true, options.detailPrefix .. tostring(placed) .. "(" .. table.concat(usedList, ",") .. ")", largestWidth, firstPos
 end
 
+local function oilDecalSize(kind, intensity)
+  -- Impact intensity selects both the structural pattern and its scale:
+  -- compact leaks stay small, while severe crashes mix one large, one medium, and one small design.
+  local patternScale = OIL_SIZE_SCALE[kind] or 1.0
+  local width = (0.42 + intensity * 1.28) * patternScale * randRange(0.82, 1.15)
+  local length = width * randRange(1.02, 1.22)
+  return width, length
+end
+
+local function unorderedOilKinds(intensity, count)
+  local kindDeck = {}
+  for _, kind in ipairs(oilKindsForIntensity(intensity)) do
+    kindDeck[#kindDeck + 1] = kind
+  end
+
+  local selected = {}
+  for index = 1, count do
+    if #kindDeck == 0 then
+      for _, kind in ipairs(oilKindsForIntensity(intensity)) do
+        kindDeck[#kindDeck + 1] = kind
+      end
+    end
+    selected[index] = table.remove(kindDeck, math.random(1, #kindDeck)) or "oil_a"
+  end
+  return selected
+end
+
 local function addOilSplatterCluster(baseGroundPos, impactVel, intensity)
   local count = oilSplatCount(intensity)
   local scatterRadius = (cfg.impactScatterRadius or 1.0) * (0.45 + intensity * 0.55) * (1.0 + (count - 1) * 0.18)
@@ -117,12 +145,7 @@ local function addOilSplatterCluster(baseGroundPos, impactVel, intensity)
       return table.remove(kindDeck) or availableKinds[math.random(1, #availableKinds)]
     end,
     getSize = function(kind)
-      -- Impact intensity selects both the structural pattern and its scale:
-      -- compact leaks stay small, while severe crashes use the large branching designs.
-      local patternScale = OIL_SIZE_SCALE[kind] or 1.0
-      local width = (0.42 + intensity * 1.28) * patternScale * randRange(0.82, 1.15)
-      local length = width * randRange(1.02, 1.22)
-      return width, length
+      return oilDecalSize(kind, intensity)
     end,
     getVelocity = function()
       local orientedVel = jitterPlanarDirection(impactVel, 0.55)
@@ -132,15 +155,98 @@ local function addOilSplatterCluster(baseGroundPos, impactVel, intensity)
   })
 end
 
-function M.addOilImpactDecal(impactPos, impactVel, intensity, engineDamage)
+local validWorldPos = geUtils.validWorldPos
+
+local function oilSeverityForImpact(intensity, engineDamage)
+  local minimumFactor = geUtils.clampUnitRange(cfg.oilImpactMinimumFactor or 0.5)
+  local impactFactor = minimumFactor + (1.0 - minimumFactor) * geUtils.clampUnitRange(intensity)
+  return geUtils.clampRange(impactFactor * (engineDamage or 0), 0.05, 1.0)
+end
+
+local function oilPathSegments(pathPositions)
+  local segments = {}
+  local totalLength = 0
+  local previous
+  for index = 1, 3 do
+    local pos = pathPositions[index]
+    if validWorldPos(pos) then
+      if previous then
+        local dx, dy = pos.x - previous.x, pos.y - previous.y
+        local length = math.sqrt(dx * dx + dy * dy)
+        if length > 0 then
+          segments[#segments + 1] = { from = previous, to = pos, dx = dx, dy = dy, length = length }
+          totalLength = totalLength + length
+        end
+      end
+      previous = pos
+    end
+  end
+  return segments, totalLength
+end
+
+local function addOilPathSplatter(pathPositions, intensity)
+  local segments, pathLength = oilPathSegments(pathPositions)
+  if pathLength < 0.5 then return false, "insufficient_motion" end
+
+  local count = oilSplatCount(intensity)
+  local fanWidthRatio = math.min(0.32, 0.10 + intensity * 0.16 + pathLength * 0.025)
+  local kinds = unorderedOilKinds(intensity, count)
+  local placed = 0
+  local usedList = {}
+  local largestWidth = 0
+  local firstPlacedPos = nil
+
+  for index = 1, count do
+    local kind = kinds[index]
+    local width, length = oilDecalSize(kind, intensity)
+    local stratumCenter = (index - 0.5) / count
+    local forwardFraction = math.max(0.04, math.min(0.96, stratumCenter + (math.random() * 2.0 - 1.0) * (0.32 / count)))
+    local forwardDistance = pathLength * forwardFraction
+    local lateralLimit = forwardDistance * fanWidthRatio
+    local lateralOffset = (math.random() * 2.0 - 1.0) * lateralLimit
+    local segment = segments[1]
+    local segmentDistance = forwardDistance
+    if segments[2] and segmentDistance > segment.length then
+      segmentDistance = segmentDistance - segment.length
+      segment = segments[2]
+    end
+    local fraction = segmentDistance / segment.length
+    local direction = vec3(segment.dx / segment.length, segment.dy / segment.length, 0)
+    local candidate = vec3(
+      segment.from.x + segment.dx * fraction - direction.y * lateralOffset,
+      segment.from.y + segment.dy * fraction + direction.x * lateralOffset,
+      segment.from.z + (segment.to.z - segment.from.z) * fraction
+    )
+    local groundPos, normal = sampleGroundPoint(candidate)
+    if groundPos and not hasNearbyDecalInSameGroup(groundPos, cfg.fluidClusterMinDistance or 0.35, kind) then
+      local orientedDirection = jitterPlanarDirection(direction, 0.35) or direction
+      local orientedVel = vec3(-orientedDirection.x, -orientedDirection.y, 0)
+      local ok = placeDecal(kind, groundPos, normal, orientedVel, width, length, false, cfg.lifetimeSeconds)
+      if ok then
+        placed = placed + 1
+        usedList[#usedList + 1] = kind
+        largestWidth = math.max(largestWidth, width)
+        firstPlacedPos = firstPlacedPos or groundPos
+      end
+    end
+  end
+
+  if placed == 0 then return false, "too_close_to_existing" end
+  return true, "oil_path_x" .. tostring(placed) .. "(" .. table.concat(usedList, ",") .. ")", largestWidth, firstPlacedPos
+end
+
+function M.addOilImpactDecal(impactPos, impactVel, intensity, engineDamage, leakPathPositions)
   if not core.isInitialized() or not cfg then return false, "not_initialized" end
+
+  local oilSeverity = oilSeverityForImpact(intensity, engineDamage)
+  if type(leakPathPositions) == "table" then
+    local ok, detail, width, firstPos = addOilPathSplatter(leakPathPositions, oilSeverity)
+    if ok then return true, detail, width, firstPos end
+  end
 
   local baseGroundPos = sampleGroundPoint(impactPos)
   if not baseGroundPos then return false, "no_ground_hit" end
 
-  local minimumFactor = math.max(0, math.min(1.0, cfg.oilImpactMinimumFactor or 0.5))
-  local impactFactor = minimumFactor + (1.0 - minimumFactor) * math.max(0, math.min(1.0, intensity or 0))
-  local oilSeverity = math.max(0.05, math.min(1.0, impactFactor * (engineDamage or 0)))
   return addOilSplatterCluster(baseGroundPos, impactVel, oilSeverity)
 end
 
@@ -152,7 +258,7 @@ local IMPACT_SIZE_RANGES = {
 
 local function impactSeverity(intensity, brokenCount)
   local structuralBonus = math.min(0.12, math.max(0, brokenCount or 0) * 0.04)
-  local severity = math.max(0, math.min(1.0, (intensity or 0) + structuralBonus))
+  local severity = geUtils.clampUnitRange((intensity or 0) + structuralBonus)
   if (brokenCount or 0) >= 4 and (intensity or 0) >= 0.55 then
     severity = math.max(severity, 0.85)
   end
@@ -170,7 +276,7 @@ local function impactDecalSize(kind, severity)
   local range = IMPACT_SIZE_RANGES[kind]
   if not range then return nil, nil end
   local severityT = (severity - range.minSeverity) / math.max(0.001, range.maxSeverity - range.minSeverity)
-  severityT = math.max(0, math.min(1, severityT))
+  severityT = geUtils.clampUnitRange(severityT)
   local width = (range.minWidth + (range.maxWidth - range.minWidth) * severityT) * randRange(0.90, 1.08)
   return width, width * randRange(0.94, 1.08)
 end
@@ -236,7 +342,7 @@ function M.addBrakeFluidDecal(contactPos, contactVel, severity)
     spillNormal = normal
   end
 
-  local clampedSeverity = math.max(0.15, math.min(1.0, severity or 0.4))
+  local clampedSeverity = geUtils.clampRange(severity or 0.4, 0.15, 1.0)
   local width = (0.28 + clampedSeverity * 0.42) * randRange(0.85, 1.15)
   local length = width * randRange(1.05, 1.35)
   local ok, detail = placeDecal("brake", spillPos, spillNormal, contactVel, width, length, false, cfg.lifetimeSeconds)
@@ -289,7 +395,7 @@ function M.addCoolantImpactDecal(contactPos, contactVel, severity)
   local baseGroundPos, baseNormal = sampleGroundPoint(contactPos)
   if not baseGroundPos then return false, "no_ground_hit" end
 
-  local clampedSeverity = math.max(0.15, math.min(1.0, severity or 0.4))
+  local clampedSeverity = geUtils.clampRange(severity or 0.4, 0.15, 1.0)
   local count = coolantSplatCount(clampedSeverity)
   local useLargeKinds = clampedSeverity >= 0.62
   local useMediumKinds = not useLargeKinds and clampedSeverity >= 0.42
@@ -325,12 +431,12 @@ function M.addCoolantPoolDrop(vehId, episode, hitPos, severity)
   vehId = tonumber(vehId) or -1
   episode = math.floor(tonumber(episode) or 0)
 
-  local clampedSeverity = math.max(0.1, math.min(1.0, tonumber(severity) or 0.4))
+  local clampedSeverity = geUtils.clampRange(tonumber(severity) or 0.4, 0.1, 1.0)
   local baseWidth = 0.22 + clampedSeverity * 0.18
   local maxWidth = 1.25 + clampedSeverity * 1.15
 
   local existing = activeCoolantPools[vehId]
-  if existing and existing.episode == episode and existing.entry and existing.entry.active then
+  if existing and existing.episode == episode and existing.entry.active and existing.generation == existing.entry.generation then
     local currentWidth = existing.width or baseWidth
     local targetWidth = math.min(maxWidth, currentWidth + math.max(0, maxWidth - currentWidth) * POOL_DROP_GROWTH_FRACTION)
     existing.width = targetWidth
@@ -346,8 +452,12 @@ function M.addCoolantPoolDrop(vehId, episode, hitPos, severity)
   local length = baseWidth * (COOLANT_LENGTH_SCALE[kind] or 1.04)
   local ok, detail, entry = placeDecal(kind, groundPos, normal, nil, baseWidth, length, true, cfg.lifetimeSeconds)
   if not ok then return false, detail end
-  activeCoolantPools[vehId] = { episode = episode, entry = entry, kind = kind, severity = clampedSeverity, width = baseWidth }
+  activeCoolantPools[vehId] = { episode = episode, entry = entry, generation = entry.generation, kind = kind, severity = clampedSeverity, width = baseWidth }
   return true, kind, baseWidth, groundPos
+end
+
+function M.forgetCoolantPool(vehId)
+  activeCoolantPools[tonumber(vehId) or -1] = nil
 end
 
 function M.addScratchDecal(contactPos, contactVel, intensity)
@@ -361,7 +471,7 @@ function M.addScratchDecal(contactPos, contactVel, intensity)
 
   local kinds = { "scratch_a", "scratch_b", "scratch_c" }
   local kind = kinds[math.random(1, #kinds)]
-  local clampedIntensity = math.max(0.15, math.min(1.0, intensity or 0.5))
+  local clampedIntensity = geUtils.clampRange(intensity or 0.5, 0.15, 1.0)
   local width = randRange(0.18, 0.30) * (0.85 + clampedIntensity * 0.3)
   local length = randRange(0.75, 1.25) * (0.85 + clampedIntensity * 0.35)
 

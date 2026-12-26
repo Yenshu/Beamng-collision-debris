@@ -3,8 +3,8 @@
     "name": "yenshu_collision_debris_oil_droplet",
     "class": "ParticleData",
     "persistentId": "3b8bd85b-ebf1-427a-9729-53cf9a589b7c",
-    "textureName": "art/shapes/particles/yenshu_collision_debris/liquid_droplet_b.color.png",
-    "animTexName": "art/shapes/particles/yenshu_collision_debris/liquid_droplet_b.color.png",
+    "textureName": "art/shapes/particles/yenshu_collision_debris/liquid_flare_oil.color.png",
+    "animTexName": "art/shapes/particles/yenshu_collision_debris/liquid_flare_oil.color.png",
     "colors": [
       [1.0, 0.72, 0.32, 1.0],
       [1.0, 0.42, 0.08, 1.0],
@@ -24,8 +24,8 @@
     "name": "yenshu_collision_debris_coolant_spray_droplet",
     "class": "ParticleData",
     "persistentId": "e60f4def-41b6-4e0a-a987-d9d02f40c825",
-    "textureName": "art/shapes/particles/yenshu_collision_debris/liquid_droplet_b.color.png",
-    "animTexName": "art/shapes/particles/yenshu_collision_debris/liquid_droplet_b.color.png",
+    "textureName": "art/shapes/particles/yenshu_collision_debris/liquid_flare_coolant.color.png",
+    "animTexName": "art/shapes/particles/yenshu_collision_debris/liquid_flare_coolant.color.png",
     "colors": [
       [0.25, 1.0, 0.4, 1.0],
       [0.05, 1.0, 0.4, 1.0],
