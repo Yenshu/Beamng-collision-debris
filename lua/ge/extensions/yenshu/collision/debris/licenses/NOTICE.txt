@@ -1,0 +1,5 @@
+Collision Debris
+Copyright (c) 2026 Yenshu
+
+This project is licensed under the Mozilla Public License Version 2.0.
+The full license text is available in the accompanying MPL-2.0.txt file.

@@ -1,0 +1,17 @@
+{
+  "yenshu_collision_debris_test_concrete_material": {
+    "name": "yenshu_collision_debris_test_concrete_material",
+    "internalName": "yenshu_collision_debris_test_concrete",
+    "class": "TerrainMaterial",
+    "persistentId": "f3aa5f55-a51d-4e4c-b49e-d5f5eb9d5d6f",
+    "groundmodelName": "ASPHALT",
+    "annotation": "NATURE",
+    "diffuseMap": "/levels/collision_debris_test/art/terrains/concrete_floor.color.png",
+    "detailMap": "/levels/collision_debris_test/art/terrains/concrete_floor.color.png",
+    "diffuseSize": 32.0,
+    "detailSize": 8.0,
+    "detailStrength": 0.55,
+    "detailDistance": 120.0,
+    "useSideProjection": false
+  }
+}

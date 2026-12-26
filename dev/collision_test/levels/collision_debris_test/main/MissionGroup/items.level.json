@@ -1,0 +1,4 @@
+{"name":"Sky","class":"SimGroup","persistentId":"db1b7bf5-a81e-4d19-b379-1ebd70eff9bc","__parent":"MissionGroup","enabled":"1"}
+{"name":"Terrain","class":"SimGroup","persistentId":"6ee53ef9-152d-4245-be9f-581ea200ffb2","__parent":"MissionGroup","enabled":"1"}
+{"name":"PlayerDropPoints","class":"SimGroup","persistentId":"38b79784-9bfa-4945-b198-a1844529c92a","__parent":"MissionGroup","enabled":"1"}
+{"name":"TestObjects","class":"SimGroup","persistentId":"6e36eac8-c117-4e12-b630-321c4d95f1d5","__parent":"MissionGroup","enabled":"1"}

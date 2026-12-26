@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset>
+    <created>2026-01-01T00:00:00Z</created>
+    <modified>2026-01-01T00:00:00Z</modified>
+    <unit name="meter" meter="1"/>
+    <up_axis>Z_UP</up_axis>
+  </asset>
+  <library_effects>
+    <effect id="yenshu_collision_debris_decal_impact_spall-effect">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.5 0.5 0.5 1</color></diffuse>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_materials>
+    <material id="yenshu_collision_debris_decal_impact_spall" name="yenshu_collision_debris_decal_impact_spall">
+      <instance_effect url="#yenshu_collision_debris_decal_impact_spall-effect"/>
+    </material>
+  </library_materials>
+  <library_geometries>
+    <geometry id="yenshu_collision_debris_decal_impact_spall-mesh" name="yenshu_collision_debris_decal_impact_spall">
+      <mesh>
+        <source id="yenshu_collision_debris_decal_impact_spall-positions">
+          <float_array id="yenshu_collision_debris_decal_impact_spall-positions-array" count="12">-0.5 -0.5 0 0.5 -0.5 0 0.5 0.5 0 -0.5 0.5 0</float_array>
+          <technique_common>
+            <accessor source="#yenshu_collision_debris_decal_impact_spall-positions-array" count="4" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="yenshu_collision_debris_decal_impact_spall-normals">
+          <float_array id="yenshu_collision_debris_decal_impact_spall-normals-array" count="3">0 0 1</float_array>
+          <technique_common>
+            <accessor source="#yenshu_collision_debris_decal_impact_spall-normals-array" count="1" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="yenshu_collision_debris_decal_impact_spall-uvs">
+          <float_array id="yenshu_collision_debris_decal_impact_spall-uvs-array" count="8">0 0 1 0 1 1 0 1</float_array>
+          <technique_common>
+            <accessor source="#yenshu_collision_debris_decal_impact_spall-uvs-array" count="4" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="yenshu_collision_debris_decal_impact_spall-vertices">
+          <input semantic="POSITION" source="#yenshu_collision_debris_decal_impact_spall-positions"/>
+        </vertices>
+        <triangles material="yenshu_collision_debris_decal_impact_spall" count="2">
+          <input semantic="VERTEX" source="#yenshu_collision_debris_decal_impact_spall-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#yenshu_collision_debris_decal_impact_spall-normals" offset="1"/>
+          <input semantic="TEXCOORD" source="#yenshu_collision_debris_decal_impact_spall-uvs" offset="2" set="0"/>
+          <p>0 0 0 1 0 1 2 0 2 0 0 0 2 0 2 3 0 3</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_visual_scenes>
+    <visual_scene id="Scene" name="Scene">
+      <node id="yenshu_collision_debris_decal_impact_spall-node" name="yenshu_collision_debris_decal_impact_spall" type="NODE">
+        <instance_geometry url="#yenshu_collision_debris_decal_impact_spall-mesh">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="yenshu_collision_debris_decal_impact_spall" target="#yenshu_collision_debris_decal_impact_spall"/>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#Scene"/>
+  </scene>
+</COLLADA>

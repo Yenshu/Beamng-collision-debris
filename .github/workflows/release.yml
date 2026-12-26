@@ -1,0 +1,93 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish mod package
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+
+      - name: Install dependencies
+        run: python -m pip install lupa
+
+      - name: Check tag matches mod version
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          expected=${GITHUB_REF_NAME#v}
+          actual=$(python - <<'PY'
+          import re
+          from pathlib import Path
+          source = Path('lua/ge/extensions/yenshu/collision/debris.lua').read_text()
+          print(re.search(r'MOD_VERSION = "([^"]+)"', source).group(1))
+          PY
+          )
+          if [ "$actual" != "$expected" ]; then
+            echo "Tag version $expected does not match MOD_VERSION $actual" >&2
+            exit 1
+          fi
+
+      - name: Lua mock tests
+        run: python tests/run_lua_mocks.py
+
+      - name: Compile Lua
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from lupa import LuaRuntime
+          lua = LuaRuntime(unpack_returned_tuples=True)
+          files = sorted(Path('lua').rglob('*.lua'))
+          harness_files = sorted(Path('dev/collision_test').rglob('*.lua'))
+          for path in files + harness_files:
+              lua.compile(path.read_text(), name=str(path))
+          print(f'{len(files)} release Lua files compile; {len(harness_files)} harness Lua files compile')
+          PY
+
+      - name: Package
+        run: python tools/package_mod.py
+
+      - name: Validate release zip
+        run: |
+          python - <<'PY'
+          import zipfile
+          archive = 'dist/yenshu_collision_debris.zip'
+          with zipfile.ZipFile(archive) as zf:
+              names = zf.namelist()
+          roots = sorted({name.split('/', 1)[0] for name in names})
+          assert roots == ['art', 'lua', 'scripts', 'ui'], roots
+          assert not any(name.startswith(('dev/', 'levels/')) for name in names)
+          assert not any(name.endswith('.png') for name in names)
+          assert 'lua/ge/extensions/yenshu/collision/debris/licenses/MPL-2.0.txt' in names
+          print(f'{archive}: {len(names)} files, roots {roots}, no PNG sources')
+          PY
+
+      - name: Checksums
+        run: cd dist && sha256sum yenshu_collision_debris.zip > SHA256SUMS.txt && cat SHA256SUMS.txt
+
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/yenshu_collision_debris.zip
+            dist/SHA256SUMS.txt
+          generate_release_notes: true
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          fail_on_unmatched_files: true

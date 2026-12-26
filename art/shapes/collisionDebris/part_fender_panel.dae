@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset>
+    <created>2026-01-01T00:00:00Z</created>
+    <modified>2026-01-01T00:00:00Z</modified>
+    <unit name="meter" meter="1"/>
+    <up_axis>Z_UP</up_axis>
+  </asset>
+  <library_effects>
+    <effect id="yenshu_collision_debris_car_panel-effect">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.5 0.5 0.5 1</color></diffuse>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_materials>
+    <material id="yenshu_collision_debris_car_panel" name="yenshu_collision_debris_car_panel">
+      <instance_effect url="#yenshu_collision_debris_car_panel-effect"/>
+    </material>
+  </library_materials>
+  <library_geometries>
+    <geometry id="yenshu_collision_debris_part_fender_panel-mesh" name="yenshu_collision_debris_part_fender_panel">
+      <mesh>
+        <source id="yenshu_collision_debris_part_fender_panel-positions">
+          <float_array id="yenshu_collision_debris_part_fender_panel-positions-array" count="36">-0.09100 -0.03850 0.00500 0.01400 -0.04900 0.01250 0.09100 -0.02800 0.00250 0.08050 0.04200 -0.00500 -0.01400 0.04900 0.00750 -0.08750 0.03150 -0.00250 -0.09100 -0.03850 0.00050 0.01400 -0.04900 0.00800 0.09100 -0.02800 -0.00200 0.08050 0.04200 -0.00950 -0.01400 0.04900 0.00300 -0.08750 0.03150 -0.00700</float_array>
+          <technique_common>
+            <accessor source="#yenshu_collision_debris_part_fender_panel-positions-array" count="12" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="yenshu_collision_debris_part_fender_panel-normals">
+          <float_array id="yenshu_collision_debris_part_fender_panel-normals-array" count="60">-0.01533 0.47514 0.87978 0.00745 0.10763 0.99416 0.12020 -0.13388 0.98368 -0.16033 0.11308 0.98056 0.01533 -0.47514 -0.87978 -0.00745 -0.10763 -0.99416 -0.12020 0.13388 -0.98368 0.16033 -0.11308 -0.98056 -0.09950 -0.99504 -0.00000 -0.09950 -0.99504 0.00000 0.26312 -0.96476 0.00000 0.26312 -0.96476 0.00000 0.98894 0.14834 0.00000 0.98894 0.14834 0.00000 0.07387 0.99727 0.00000 0.07387 0.99727 0.00000 -0.23162 0.97281 0.00000 -0.23162 0.97281 0.00000 -0.99875 0.04994 0.00000 -0.99875 0.04994 0.00000</float_array>
+          <technique_common>
+            <accessor source="#yenshu_collision_debris_part_fender_panel-normals-array" count="20" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="yenshu_collision_debris_part_fender_panel-vertices">
+          <input semantic="POSITION" source="#yenshu_collision_debris_part_fender_panel-positions"/>
+        </vertices>
+        <triangles material="yenshu_collision_debris_car_panel" count="20">
+          <input semantic="VERTEX" source="#yenshu_collision_debris_part_fender_panel-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#yenshu_collision_debris_part_fender_panel-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 1 2 1 3 1 0 2 3 2 4 2 0 3 4 3 5 3 6 4 8 4 7 4 6 5 9 5 8 5 6 6 10 6 9 6 6 7 11 7 10 7 0 8 6 8 7 8 0 9 7 9 1 9 1 10 7 10 8 10 1 11 8 11 2 11 2 12 8 12 9 12 2 13 9 13 3 13 3 14 9 14 10 14 3 15 10 15 4 15 4 16 10 16 11 16 4 17 11 17 5 17 5 18 11 18 6 18 5 19 6 19 0 19</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_visual_scenes>
+    <visual_scene id="Scene" name="Scene">
+      <node id="yenshu_collision_debris_part_fender_panel-node" name="yenshu_collision_debris_part_fender_panel" type="NODE">
+        <instance_geometry url="#yenshu_collision_debris_part_fender_panel-mesh">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="yenshu_collision_debris_car_panel" target="#yenshu_collision_debris_car_panel"/>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#Scene"/>
+  </scene>
+</COLLADA>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset>
+    <created>2026-01-01T00:00:00Z</created>
+    <modified>2026-01-01T00:00:00Z</modified>
+    <unit name="meter" meter="1"/>
+    <up_axis>Z_UP</up_axis>
+  </asset>
+  <library_effects>
+    <effect id="yenshu_collision_debris_car_bumper-effect">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.5 0.5 0.5 1</color></diffuse>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_materials>
+    <material id="yenshu_collision_debris_car_bumper" name="yenshu_collision_debris_car_bumper">
+      <instance_effect url="#yenshu_collision_debris_car_bumper-effect"/>
+    </material>
+  </library_materials>
+  <library_geometries>
+    <geometry id="yenshu_collision_debris_part_bumper_corner-mesh" name="yenshu_collision_debris_part_bumper_corner">
+      <mesh>
+        <source id="yenshu_collision_debris_part_bumper_corner-positions">
+          <float_array id="yenshu_collision_debris_part_bumper_corner-positions-array" count="36">-0.08400 -0.03500 0.01000 0.04900 -0.03850 0.00500 0.08400 -0.00700 -0.00750 0.07350 0.03850 -0.01250 0.00700 0.03500 0.00250 -0.07700 0.01050 0.01250 -0.08400 -0.03500 -0.01250 0.04900 -0.03850 -0.01750 0.08400 -0.00700 -0.03000 0.07350 0.03850 -0.03500 0.00700 0.03500 -0.02000 -0.07700 0.01050 -0.01000</float_array>
+          <technique_common>
+            <accessor source="#yenshu_collision_debris_part_bumper_corner-positions-array" count="12" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="yenshu_collision_debris_part_bumper_corner-normals">
+          <float_array id="yenshu_collision_debris_part_bumper_corner-normals-array" count="60">0.04408 0.32579 0.94441 0.08172 0.12748 0.98847 0.22554 -0.19084 0.95536 0.13962 -0.07573 0.98730 -0.04408 -0.32579 -0.94441 -0.08172 -0.12748 -0.98847 -0.22554 0.19084 -0.95536 -0.13962 0.07573 -0.98730 -0.02631 -0.99965 -0.00000 -0.02631 -0.99965 0.00000 0.66896 -0.74329 0.00000 0.66896 -0.74329 0.00000 0.97439 0.22486 0.00000 0.97439 0.22486 0.00000 -0.05256 0.99862 0.00000 -0.05256 0.99862 0.00000 -0.28000 0.96000 0.00000 -0.28000 0.96000 0.00000 -0.98837 0.15206 0.00000 -0.98837 0.15206 0.00000</float_array>
+          <technique_common>
+            <accessor source="#yenshu_collision_debris_part_bumper_corner-normals-array" count="20" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="yenshu_collision_debris_part_bumper_corner-vertices">
+          <input semantic="POSITION" source="#yenshu_collision_debris_part_bumper_corner-positions"/>
+        </vertices>
+        <triangles material="yenshu_collision_debris_car_bumper" count="20">
+          <input semantic="VERTEX" source="#yenshu_collision_debris_part_bumper_corner-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#yenshu_collision_debris_part_bumper_corner-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 1 2 1 3 1 0 2 3 2 4 2 0 3 4 3 5 3 6 4 8 4 7 4 6 5 9 5 8 5 6 6 10 6 9 6 6 7 11 7 10 7 0 8 6 8 7 8 0 9 7 9 1 9 1 10 7 10 8 10 1 11 8 11 2 11 2 12 8 12 9 12 2 13 9 13 3 13 3 14 9 14 10 14 3 15 10 15 4 15 4 16 10 16 11 16 4 17 11 17 5 17 5 18 11 18 6 18 5 19 6 19 0 19</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_visual_scenes>
+    <visual_scene id="Scene" name="Scene">
+      <node id="yenshu_collision_debris_part_bumper_corner-node" name="yenshu_collision_debris_part_bumper_corner" type="NODE">
+        <instance_geometry url="#yenshu_collision_debris_part_bumper_corner-mesh">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="yenshu_collision_debris_car_bumper" target="#yenshu_collision_debris_car_bumper"/>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#Scene"/>
+  </scene>
+</COLLADA>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset>
+    <created>2026-01-01T00:00:00Z</created>
+    <modified>2026-01-01T00:00:00Z</modified>
+    <unit name="meter" meter="1"/>
+    <up_axis>Z_UP</up_axis>
+  </asset>
+  <library_effects>
+    <effect id="yenshu_collision_debris_car_grille-effect">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.5 0.5 0.5 1</color></diffuse>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_materials>
+    <material id="yenshu_collision_debris_car_grille" name="yenshu_collision_debris_car_grille">
+      <instance_effect url="#yenshu_collision_debris_car_grille-effect"/>
+    </material>
+  </library_materials>
+  <library_geometries>
+    <geometry id="yenshu_collision_debris_part_grille_trim-mesh" name="yenshu_collision_debris_part_grille_trim">
+      <mesh>
+        <source id="yenshu_collision_debris_part_grille_trim-positions">
+          <float_array id="yenshu_collision_debris_part_grille_trim-positions-array" count="24">-0.09800 -0.01575 0.00250 0.09800 -0.01750 0.00375 0.09100 0.01680 0.00250 -0.09100 0.01575 0.00125 -0.09800 -0.01575 -0.00800 0.09800 -0.01750 -0.00675 0.09100 0.01680 -0.00800 -0.09100 0.01575 -0.00925</float_array>
+          <technique_common>
+            <accessor source="#yenshu_collision_debris_part_grille_trim-positions-array" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="yenshu_collision_debris_part_grille_trim-normals">
+          <float_array id="yenshu_collision_debris_part_grille_trim-normals-array" count="36">-0.00606 0.03518 0.99936 -0.00710 0.04123 0.99912 0.00606 -0.03518 -0.99936 0.00710 -0.04123 -0.99912 -0.00893 -0.99996 -0.00000 -0.00893 -0.99996 0.00000 0.97980 0.19996 0.00000 0.97980 0.19996 0.00000 -0.00577 0.99998 0.00000 -0.00577 0.99998 0.00000 -0.97619 0.21693 0.00000 -0.97619 0.21693 0.00000</float_array>
+          <technique_common>
+            <accessor source="#yenshu_collision_debris_part_grille_trim-normals-array" count="12" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="yenshu_collision_debris_part_grille_trim-vertices">
+          <input semantic="POSITION" source="#yenshu_collision_debris_part_grille_trim-positions"/>
+        </vertices>
+        <triangles material="yenshu_collision_debris_car_grille" count="12">
+          <input semantic="VERTEX" source="#yenshu_collision_debris_part_grille_trim-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#yenshu_collision_debris_part_grille_trim-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 1 2 1 3 1 4 2 6 2 5 2 4 3 7 3 6 3 0 4 4 4 5 4 0 5 5 5 1 5 1 6 5 6 6 6 1 7 6 7 2 7 2 8 6 8 7 8 2 9 7 9 3 9 3 10 7 10 4 10 3 11 4 11 0 11</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_visual_scenes>
+    <visual_scene id="Scene" name="Scene">
+      <node id="yenshu_collision_debris_part_grille_trim-node" name="yenshu_collision_debris_part_grille_trim" type="NODE">
+        <instance_geometry url="#yenshu_collision_debris_part_grille_trim-mesh">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="yenshu_collision_debris_car_grille" target="#yenshu_collision_debris_car_grille"/>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#Scene"/>
+  </scene>
+</COLLADA>

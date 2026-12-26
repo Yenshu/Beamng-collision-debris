@@ -1,0 +1,1 @@
+{"name":"theTerrain","class":"TerrainBlock","persistentId":"c7e6dbaf-ecef-4417-b644-e4ab78e6154d","__parent":"Terrain","position":[-256,-256,0],"squareSize":2,"maxHeight":100,"baseTexSize":256,"terrainFile":"/levels/collision_debris_test/collision_debris_test.ter","minimapImage":"levels/collision_debris_test/collision_debris_test_preview.png","enabled":"1"}

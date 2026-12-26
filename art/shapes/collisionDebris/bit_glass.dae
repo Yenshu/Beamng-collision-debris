@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset>
+    <created>2026-01-01T00:00:00Z</created>
+    <modified>2026-01-01T00:00:00Z</modified>
+    <unit name="meter" meter="1"/>
+    <up_axis>Z_UP</up_axis>
+  </asset>
+  <library_effects>
+    <effect id="yenshu_collision_debris_debris_glass-effect">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.5 0.5 0.5 1</color></diffuse>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_materials>
+    <material id="yenshu_collision_debris_debris_glass" name="yenshu_collision_debris_debris_glass">
+      <instance_effect url="#yenshu_collision_debris_debris_glass-effect"/>
+    </material>
+  </library_materials>
+  <library_geometries>
+    <geometry id="yenshu_collision_debris_bit_glass-mesh" name="yenshu_collision_debris_bit_glass">
+      <mesh>
+        <source id="yenshu_collision_debris_bit_glass-positions">
+          <float_array id="yenshu_collision_debris_bit_glass-positions-array" count="18">-0.02200 -0.01000 0.00200 0.02400 -0.00400 0.00300 -0.00400 0.02100 0.00200 -0.02200 -0.01000 -0.00300 0.02400 -0.00400 -0.00200 -0.00400 0.02100 -0.00300</float_array>
+          <technique_common>
+            <accessor source="#yenshu_collision_debris_bit_glass-positions-array" count="6" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="yenshu_collision_debris_bit_glass-normals">
+          <float_array id="yenshu_collision_debris_bit_glass-normals-array" count="24">-0.02351 0.01365 0.99963 0.02351 -0.01365 -0.99963 0.12934 -0.99160 0.00000 0.12934 -0.99160 0.00000 0.66602 0.74594 0.00000 0.66602 0.74594 0.00000 -0.86479 0.50214 0.00000 -0.86479 0.50214 0.00000</float_array>
+          <technique_common>
+            <accessor source="#yenshu_collision_debris_bit_glass-normals-array" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="yenshu_collision_debris_bit_glass-vertices">
+          <input semantic="POSITION" source="#yenshu_collision_debris_bit_glass-positions"/>
+        </vertices>
+        <triangles material="yenshu_collision_debris_debris_glass" count="8">
+          <input semantic="VERTEX" source="#yenshu_collision_debris_bit_glass-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#yenshu_collision_debris_bit_glass-normals" offset="1"/>
+          <p>0 0 1 0 2 0 3 1 5 1 4 1 0 2 3 2 4 2 0 3 4 3 1 3 1 4 4 4 5 4 1 5 5 5 2 5 2 6 5 6 3 6 2 7 3 7 0 7</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_visual_scenes>
+    <visual_scene id="Scene" name="Scene">
+      <node id="yenshu_collision_debris_bit_glass-node" name="yenshu_collision_debris_bit_glass" type="NODE">
+        <instance_geometry url="#yenshu_collision_debris_bit_glass-mesh">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="yenshu_collision_debris_debris_glass" target="#yenshu_collision_debris_debris_glass"/>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#Scene"/>
+  </scene>
+</COLLADA>

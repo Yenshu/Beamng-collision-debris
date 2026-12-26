@@ -1,0 +1,780 @@
+{
+  "yenshu_collision_debris_debris_metal": {
+    "name": "yenshu_collision_debris_debris_metal",
+    "mapTo": "yenshu_collision_debris_debris_metal",
+    "class": "Material",
+    "persistentId": "095ad998-5334-5ad5-83a8-32ea4a71ba69",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.42,
+          0.44,
+          0.47,
+          1
+        ],
+        "metallicFactor": 0.75,
+        "roughnessFactor": 0.34
+      },
+      {},
+      {},
+      {}
+    ],
+    "doubleSided": true
+  },
+  "yenshu_collision_debris_debris_metal_dull": {
+    "name": "yenshu_collision_debris_debris_metal_dull",
+    "mapTo": "yenshu_collision_debris_debris_metal_dull",
+    "class": "Material",
+    "persistentId": "7a4a9ef3-9642-5583-a132-84d2c2a33d20",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.24,
+          0.26,
+          0.29,
+          1
+        ],
+        "metallicFactor": 0.55,
+        "roughnessFactor": 0.48
+      },
+      {},
+      {},
+      {}
+    ],
+    "doubleSided": true
+  },
+  "yenshu_collision_debris_debris_plastic": {
+    "name": "yenshu_collision_debris_debris_plastic",
+    "mapTo": "yenshu_collision_debris_debris_plastic",
+    "class": "Material",
+    "persistentId": "e5c94238-1fe1-5a99-98df-53fa1007e172",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.11,
+          0.11,
+          0.12,
+          1
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.56
+      },
+      {},
+      {},
+      {}
+    ],
+    "doubleSided": true
+  },
+  "yenshu_collision_debris_debris_glass": {
+    "name": "yenshu_collision_debris_debris_glass",
+    "mapTo": "yenshu_collision_debris_debris_glass",
+    "class": "Material",
+    "persistentId": "3844c510-666f-5d58-9963-1bbf6bc33169",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.56,
+          0.64,
+          0.67,
+          0.45
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.04
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucent": true,
+    "translucentBlendOp": "LerpAlpha",
+    "doubleSided": true
+  },
+  "yenshu_collision_debris_debris_scrap": {
+    "name": "yenshu_collision_debris_debris_scrap",
+    "mapTo": "yenshu_collision_debris_debris_scrap",
+    "class": "Material",
+    "persistentId": "f350fccb-6da8-533d-ad8c-67b47c5c915b",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.28,
+          0.24,
+          0.21,
+          1
+        ],
+        "metallicFactor": 0.35,
+        "roughnessFactor": 0.68
+      },
+      {},
+      {},
+      {}
+    ],
+    "doubleSided": true
+  },
+  "yenshu_collision_debris_car_bumper": {
+    "name": "yenshu_collision_debris_car_bumper",
+    "mapTo": "yenshu_collision_debris_car_bumper",
+    "class": "Material",
+    "persistentId": "09647b70-962d-53b5-b93c-5bb334f23a68",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.82,
+          0.82,
+          0.82,
+          1
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.46,
+        "instanceDiffuse": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "doubleSided": true
+  },
+  "yenshu_collision_debris_car_panel": {
+    "name": "yenshu_collision_debris_car_panel",
+    "mapTo": "yenshu_collision_debris_car_panel",
+    "class": "Material",
+    "persistentId": "59e4c550-f0df-597f-a2c2-2e4d4cf840ed",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "metallicFactor": 0.12,
+        "roughnessFactor": 0.23,
+        "instanceDiffuse": true
+      },
+      {},
+      {},
+      {}
+    ],
+    "doubleSided": true
+  },
+  "yenshu_collision_debris_car_grille": {
+    "name": "yenshu_collision_debris_car_grille",
+    "mapTo": "yenshu_collision_debris_car_grille",
+    "class": "Material",
+    "persistentId": "50aaef9a-2575-5755-a6e7-632c9e09351f",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.08,
+          0.08,
+          0.09,
+          1
+        ],
+        "metallicFactor": 0.02,
+        "roughnessFactor": 0.38
+      },
+      {},
+      {},
+      {}
+    ],
+    "doubleSided": true
+  },
+  "yenshu_collision_debris_car_taillight": {
+    "name": "yenshu_collision_debris_car_taillight",
+    "mapTo": "yenshu_collision_debris_car_taillight",
+    "class": "Material",
+    "persistentId": "4321b5ba-8e43-5cfd-b52a-98bab4829818",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.76,
+          0.06,
+          0.06,
+          0.85
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.09
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucent": true,
+    "translucentBlendOp": "LerpAlpha",
+    "doubleSided": true
+  },
+  "yenshu_collision_debris_decal_coolant_pool": {
+    "name": "yenshu_collision_debris_decal_coolant_pool",
+    "mapTo": "yenshu_collision_debris_decal_coolant_pool",
+    "class": "Material",
+    "persistentId": "4f6767b6-00a6-57dd-996c-c06673a20bc4",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorMap": "/art/decals/collisionDebris/coolant_pool_b.color.png",
+        "opacityMap": "/art/decals/collisionDebris/coolant_pool_o.data.png",
+        "metallicFactor": 0.0,
+        "roughnessFactor": 1.0,
+        "roughnessMap": "/art/decals/collisionDebris/coolant_pool_r.data.png",
+        "normalMap": "/art/decals/collisionDebris/coolant_pool_nm.normal.png",
+        "normalMapStrength": 0.12
+      },
+      {},
+      {},
+      {}
+    ],
+    "castShadows": false,
+    "translucent": true,
+    "translucentBlendOp": "LerpAlpha",
+    "translucentZWrite": false,
+    "doubleSided": true,
+    "translucentRecvShadows": true
+  },
+  "yenshu_collision_debris_decal_coolant_a": {
+    "name": "yenshu_collision_debris_decal_coolant_a",
+    "mapTo": "yenshu_collision_debris_decal_coolant_a",
+    "class": "Material",
+    "persistentId": "2a420e6d-a5f1-50d2-b390-b786f3db8121",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorMap": "/art/decals/collisionDebris/coolant_a_b.color.png",
+        "opacityMap": "/art/decals/collisionDebris/coolant_a_o.data.png",
+        "metallicFactor": 0.0,
+        "roughnessFactor": 1.0,
+        "roughnessMap": "/art/decals/collisionDebris/coolant_a_r.data.png",
+        "normalMap": "/art/decals/collisionDebris/coolant_a_nm.normal.png",
+        "normalMapStrength": 0.12
+      },
+      {},
+      {},
+      {}
+    ],
+    "castShadows": false,
+    "translucent": true,
+    "translucentBlendOp": "LerpAlpha",
+    "translucentZWrite": false,
+    "doubleSided": true,
+    "translucentRecvShadows": true
+  },
+  "yenshu_collision_debris_decal_coolant_b": {
+    "name": "yenshu_collision_debris_decal_coolant_b",
+    "mapTo": "yenshu_collision_debris_decal_coolant_b",
+    "class": "Material",
+    "persistentId": "449fb84e-4490-5b6c-a72e-c22a1e158020",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorMap": "/art/decals/collisionDebris/coolant_b_b.color.png",
+        "opacityMap": "/art/decals/collisionDebris/coolant_b_o.data.png",
+        "metallicFactor": 0.0,
+        "roughnessFactor": 1.0,
+        "roughnessMap": "/art/decals/collisionDebris/coolant_b_r.data.png",
+        "normalMap": "/art/decals/collisionDebris/coolant_b_nm.normal.png",
+        "normalMapStrength": 0.12
+      },
+      {},
+      {},
+      {}
+    ],
+    "castShadows": false,
+    "translucent": true,
+    "translucentBlendOp": "LerpAlpha",
+    "translucentZWrite": false,
+    "doubleSided": true,
+    "translucentRecvShadows": true
+  },
+  "yenshu_collision_debris_decal_coolant_c": {
+    "name": "yenshu_collision_debris_decal_coolant_c",
+    "mapTo": "yenshu_collision_debris_decal_coolant_c",
+    "class": "Material",
+    "persistentId": "9a95edbd-4c34-54c8-b14f-fcb9c213c05d",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorMap": "/art/decals/collisionDebris/coolant_c_b.color.png",
+        "opacityMap": "/art/decals/collisionDebris/coolant_c_o.data.png",
+        "metallicFactor": 0.0,
+        "roughnessFactor": 1.0,
+        "roughnessMap": "/art/decals/collisionDebris/coolant_c_r.data.png",
+        "normalMap": "/art/decals/collisionDebris/coolant_c_nm.normal.png",
+        "normalMapStrength": 0.12
+      },
+      {},
+      {},
+      {}
+    ],
+    "castShadows": false,
+    "translucent": true,
+    "translucentBlendOp": "LerpAlpha",
+    "translucentZWrite": false,
+    "doubleSided": true,
+    "translucentRecvShadows": true
+  },
+  "yenshu_collision_debris_decal_coolant_d": {
+    "name": "yenshu_collision_debris_decal_coolant_d",
+    "mapTo": "yenshu_collision_debris_decal_coolant_d",
+    "class": "Material",
+    "persistentId": "651e2ec2-3717-4820-86b0-b258c010b0d8",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorMap": "/art/decals/collisionDebris/coolant_d_b.color.png",
+        "opacityMap": "/art/decals/collisionDebris/coolant_d_o.data.png",
+        "metallicFactor": 0.0,
+        "roughnessFactor": 1.0,
+        "roughnessMap": "/art/decals/collisionDebris/coolant_d_r.data.png",
+        "normalMap": "/art/decals/collisionDebris/coolant_d_nm.normal.png",
+        "normalMapStrength": 0.12
+      },
+      {},
+      {},
+      {}
+    ],
+    "castShadows": false,
+    "translucent": true,
+    "translucentBlendOp": "LerpAlpha",
+    "translucentZWrite": false,
+    "doubleSided": true,
+    "translucentRecvShadows": true
+  },
+  "yenshu_collision_debris_decal_coolant_e": {
+    "name": "yenshu_collision_debris_decal_coolant_e",
+    "mapTo": "yenshu_collision_debris_decal_coolant_e",
+    "class": "Material",
+    "persistentId": "c8ce86f1-9844-486d-8878-997b7e835853",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorMap": "/art/decals/collisionDebris/coolant_e_b.color.png",
+        "opacityMap": "/art/decals/collisionDebris/coolant_e_o.data.png",
+        "metallicFactor": 0.0,
+        "roughnessFactor": 1.0,
+        "roughnessMap": "/art/decals/collisionDebris/coolant_e_r.data.png",
+        "normalMap": "/art/decals/collisionDebris/coolant_e_nm.normal.png",
+        "normalMapStrength": 0.12
+      },
+      {},
+      {},
+      {}
+    ],
+    "castShadows": false,
+    "translucent": true,
+    "translucentBlendOp": "LerpAlpha",
+    "translucentZWrite": false,
+    "doubleSided": true,
+    "translucentRecvShadows": true
+  },
+  "yenshu_collision_debris_decal_micro_debris": {
+    "name": "yenshu_collision_debris_decal_micro_debris",
+    "mapTo": "yenshu_collision_debris_decal_micro_debris",
+    "class": "Material",
+    "persistentId": "76fbdd93-f9c7-5ada-9568-0b3e3a5d6817",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorMap": "/art/decals/collisionDebris/micro_debris_b.color.png",
+        "opacityMap": "/art/decals/collisionDebris/micro_debris_o.data.png",
+        "metallicFactor": 0.08,
+        "roughnessFactor": 1.0,
+        "roughnessMap": "/art/decals/collisionDebris/micro_debris_r.data.png",
+        "normalMap": "/art/decals/collisionDebris/micro_debris_nm.normal.png",
+        "normalMapStrength": 0.12
+      },
+      {},
+      {},
+      {}
+    ],
+    "castShadows": false,
+    "translucent": true,
+    "translucentBlendOp": "LerpAlpha",
+    "translucentZWrite": false,
+    "doubleSided": true,
+    "translucentRecvShadows": true
+  },
+  "yenshu_collision_debris_decal_impact_chipped": {
+    "name": "yenshu_collision_debris_decal_impact_chipped",
+    "mapTo": "yenshu_collision_debris_decal_impact_chipped",
+    "class": "Material",
+    "persistentId": "91ec157b-6013-55ba-9e22-0460d15e0341",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorMap": "/art/decals/collisionDebris/impact_chipped_b.color.png",
+        "opacityMap": "/art/decals/collisionDebris/impact_chipped_o.data.png",
+        "metallicFactor": 0.0,
+        "roughnessFactor": 1.0,
+        "roughnessMap": "/art/decals/collisionDebris/impact_chipped_r.data.png",
+        "normalMap": "/art/decals/collisionDebris/impact_chipped_nm.normal.png",
+        "normalMapStrength": 0.35
+      },
+      {},
+      {},
+      {}
+    ],
+    "castShadows": false,
+    "translucent": true,
+    "translucentBlendOp": "LerpAlpha",
+    "translucentZWrite": false,
+    "doubleSided": true,
+    "translucentRecvShadows": true
+  },
+  "yenshu_collision_debris_decal_impact_crushed": {
+    "name": "yenshu_collision_debris_decal_impact_crushed",
+    "mapTo": "yenshu_collision_debris_decal_impact_crushed",
+    "class": "Material",
+    "persistentId": "0a51e588-fa89-5aeb-a886-eb31a5d338b7",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorMap": "/art/decals/collisionDebris/impact_crushed_b.color.png",
+        "opacityMap": "/art/decals/collisionDebris/impact_crushed_o.data.png",
+        "metallicFactor": 0.0,
+        "roughnessFactor": 1.0,
+        "roughnessMap": "/art/decals/collisionDebris/impact_crushed_r.data.png",
+        "normalMap": "/art/decals/collisionDebris/impact_crushed_nm.normal.png",
+        "normalMapStrength": 0.35
+      },
+      {},
+      {},
+      {}
+    ],
+    "castShadows": false,
+    "translucent": true,
+    "translucentBlendOp": "LerpAlpha",
+    "translucentZWrite": false,
+    "doubleSided": true,
+    "translucentRecvShadows": true
+  },
+  "yenshu_collision_debris_decal_impact_spall": {
+    "name": "yenshu_collision_debris_decal_impact_spall",
+    "mapTo": "yenshu_collision_debris_decal_impact_spall",
+    "class": "Material",
+    "persistentId": "67ede1fc-dde9-529c-bfc7-e40d1e4c194b",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorMap": "/art/decals/collisionDebris/impact_spall_b.color.png",
+        "opacityMap": "/art/decals/collisionDebris/impact_spall_o.data.png",
+        "metallicFactor": 0.0,
+        "roughnessFactor": 1.0,
+        "roughnessMap": "/art/decals/collisionDebris/impact_spall_r.data.png",
+        "normalMap": "/art/decals/collisionDebris/impact_spall_nm.normal.png",
+        "normalMapStrength": 0.35
+      },
+      {},
+      {},
+      {}
+    ],
+    "castShadows": false,
+    "translucent": true,
+    "translucentBlendOp": "LerpAlpha",
+    "translucentZWrite": false,
+    "doubleSided": true,
+    "translucentRecvShadows": true
+  },
+  "yenshu_collision_debris_decal_scratch_a": {
+    "name": "yenshu_collision_debris_decal_scratch_a",
+    "mapTo": "yenshu_collision_debris_decal_scratch_a",
+    "class": "Material",
+    "persistentId": "04612307-8d5e-52e4-87b5-369489519a0f",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorMap": "/art/decals/collisionDebris/scratch_a_b.color.png",
+        "opacityMap": "/art/decals/collisionDebris/scratch_a_o.data.png",
+        "metallicFactor": 0.05,
+        "roughnessFactor": 1.0,
+        "roughnessMap": "/art/decals/collisionDebris/scratch_a_r.data.png",
+        "normalMap": "/art/decals/collisionDebris/scratch_a_nm.normal.png",
+        "normalMapStrength": 0.3
+      },
+      {},
+      {},
+      {}
+    ],
+    "castShadows": false,
+    "translucent": true,
+    "translucentBlendOp": "LerpAlpha",
+    "translucentZWrite": false,
+    "doubleSided": true,
+    "translucentRecvShadows": true
+  },
+  "yenshu_collision_debris_decal_scratch_b": {
+    "name": "yenshu_collision_debris_decal_scratch_b",
+    "mapTo": "yenshu_collision_debris_decal_scratch_b",
+    "class": "Material",
+    "persistentId": "52c70a37-f019-5efe-a1dd-98dc42838ad6",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorMap": "/art/decals/collisionDebris/scratch_b_b.color.png",
+        "opacityMap": "/art/decals/collisionDebris/scratch_b_o.data.png",
+        "metallicFactor": 0.05,
+        "roughnessFactor": 1.0,
+        "roughnessMap": "/art/decals/collisionDebris/scratch_b_r.data.png",
+        "normalMap": "/art/decals/collisionDebris/scratch_b_nm.normal.png",
+        "normalMapStrength": 0.3
+      },
+      {},
+      {},
+      {}
+    ],
+    "castShadows": false,
+    "translucent": true,
+    "translucentBlendOp": "LerpAlpha",
+    "translucentZWrite": false,
+    "doubleSided": true,
+    "translucentRecvShadows": true
+  },
+  "yenshu_collision_debris_decal_scratch_c": {
+    "name": "yenshu_collision_debris_decal_scratch_c",
+    "mapTo": "yenshu_collision_debris_decal_scratch_c",
+    "class": "Material",
+    "persistentId": "beebb038-90e4-5f69-ad7e-7e96dc0766e1",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorMap": "/art/decals/collisionDebris/scratch_c_b.color.png",
+        "opacityMap": "/art/decals/collisionDebris/scratch_c_o.data.png",
+        "metallicFactor": 0.05,
+        "roughnessFactor": 1.0,
+        "roughnessMap": "/art/decals/collisionDebris/scratch_c_r.data.png",
+        "normalMap": "/art/decals/collisionDebris/scratch_c_nm.normal.png",
+        "normalMapStrength": 0.3
+      },
+      {},
+      {},
+      {}
+    ],
+    "castShadows": false,
+    "translucent": true,
+    "translucentBlendOp": "LerpAlpha",
+    "translucentZWrite": false,
+    "doubleSided": true,
+    "translucentRecvShadows": true
+  },
+  "yenshu_collision_debris_coolant_droplet": {
+    "name": "yenshu_collision_debris_coolant_droplet",
+    "mapTo": "yenshu_collision_debris_coolant_droplet",
+    "class": "Material",
+    "persistentId": "8095b32c-af13-45b5-a93f-f7029f5ca219",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.03,
+          0.68,
+          0.43,
+          0.62
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.03
+      },
+      {},
+      {},
+      {}
+    ],
+    "translucent": true,
+    "translucentBlendOp": "LerpAlpha",
+    "doubleSided": true
+  },
+  "yenshu_collision_debris_decal_oil_a": {
+    "name": "yenshu_collision_debris_decal_oil_a",
+    "mapTo": "yenshu_collision_debris_decal_oil_a",
+    "class": "Material",
+    "persistentId": "cb379f75-ac52-5422-9040-6aa343a9e863",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorMap": "/art/decals/collisionDebris/oil_a_b.color.png",
+        "opacityMap": "/art/decals/collisionDebris/oil_a_o.data.png",
+        "metallicFactor": 0.0,
+        "roughnessFactor": 1.0,
+        "roughnessMap": "/art/decals/collisionDebris/oil_a_r.data.png",
+        "normalMap": "/art/decals/collisionDebris/oil_a_nm.normal.png",
+        "normalMapStrength": 0.18
+      },
+      {},
+      {},
+      {}
+    ],
+    "castShadows": false,
+    "translucent": true,
+    "translucentBlendOp": "LerpAlpha",
+    "translucentZWrite": false,
+    "doubleSided": true,
+    "translucentRecvShadows": true
+  },
+  "yenshu_collision_debris_decal_oil_b": {
+    "name": "yenshu_collision_debris_decal_oil_b",
+    "mapTo": "yenshu_collision_debris_decal_oil_b",
+    "class": "Material",
+    "persistentId": "c9dca32b-c513-5a10-99da-613ee79c62c3",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorMap": "/art/decals/collisionDebris/oil_b_b.color.png",
+        "opacityMap": "/art/decals/collisionDebris/oil_b_o.data.png",
+        "metallicFactor": 0.0,
+        "roughnessFactor": 1.0,
+        "roughnessMap": "/art/decals/collisionDebris/oil_b_r.data.png",
+        "normalMap": "/art/decals/collisionDebris/oil_b_nm.normal.png",
+        "normalMapStrength": 0.18
+      },
+      {},
+      {},
+      {}
+    ],
+    "castShadows": false,
+    "translucent": true,
+    "translucentBlendOp": "LerpAlpha",
+    "translucentZWrite": false,
+    "doubleSided": true,
+    "translucentRecvShadows": true
+  },
+  "yenshu_collision_debris_decal_oil_c": {
+    "name": "yenshu_collision_debris_decal_oil_c",
+    "mapTo": "yenshu_collision_debris_decal_oil_c",
+    "class": "Material",
+    "persistentId": "dd1527ca-0724-5576-89ce-dd2bbaaccfa5",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorMap": "/art/decals/collisionDebris/oil_c_b.color.png",
+        "opacityMap": "/art/decals/collisionDebris/oil_c_o.data.png",
+        "metallicFactor": 0.0,
+        "roughnessFactor": 1.0,
+        "roughnessMap": "/art/decals/collisionDebris/oil_c_r.data.png",
+        "normalMap": "/art/decals/collisionDebris/oil_c_nm.normal.png",
+        "normalMapStrength": 0.18
+      },
+      {},
+      {},
+      {}
+    ],
+    "castShadows": false,
+    "translucent": true,
+    "translucentBlendOp": "LerpAlpha",
+    "translucentZWrite": false,
+    "doubleSided": true,
+    "translucentRecvShadows": true
+  },
+  "yenshu_collision_debris_decal_oil_d": {
+    "name": "yenshu_collision_debris_decal_oil_d",
+    "mapTo": "yenshu_collision_debris_decal_oil_d",
+    "class": "Material",
+    "persistentId": "3eeaa607-f357-5105-8244-e323cd89a2bf",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorMap": "/art/decals/collisionDebris/oil_d_b.color.png",
+        "opacityMap": "/art/decals/collisionDebris/oil_d_o.data.png",
+        "metallicFactor": 0.0,
+        "roughnessFactor": 1.0,
+        "roughnessMap": "/art/decals/collisionDebris/oil_d_r.data.png",
+        "normalMap": "/art/decals/collisionDebris/oil_d_nm.normal.png",
+        "normalMapStrength": 0.18
+      },
+      {},
+      {},
+      {}
+    ],
+    "castShadows": false,
+    "translucent": true,
+    "translucentBlendOp": "LerpAlpha",
+    "translucentZWrite": false,
+    "doubleSided": true,
+    "translucentRecvShadows": true
+  },
+  "yenshu_collision_debris_decal_brake": {
+    "name": "yenshu_collision_debris_decal_brake",
+    "mapTo": "yenshu_collision_debris_decal_brake",
+    "class": "Material",
+    "persistentId": "7a4041f4-6f62-4d31-9f0d-9a1c3b5d7e11",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorMap": "/art/decals/collisionDebris/brake_fluid_b.color.png",
+        "opacityMap": "/art/decals/collisionDebris/brake_fluid_o.data.png",
+        "metallicFactor": 0.0,
+        "roughnessFactor": 1.0,
+        "roughnessMap": "/art/decals/collisionDebris/brake_fluid_r.data.png",
+        "normalMap": "/art/decals/collisionDebris/brake_fluid_nm.normal.png",
+        "normalMapStrength": 0.12
+      },
+      {},
+      {},
+      {}
+    ],
+    "castShadows": false,
+    "translucent": true,
+    "translucentBlendOp": "LerpAlpha",
+    "translucentZWrite": false,
+    "doubleSided": true,
+    "translucentRecvShadows": true
+  },
+  "yenshu_collision_debris_decal_oil_medium": {
+    "name": "yenshu_collision_debris_decal_oil_medium",
+    "mapTo": "yenshu_collision_debris_decal_oil_medium",
+    "class": "Material",
+    "persistentId": "5241bc65-90d5-4c36-8183-e033575e923a",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorMap": "/art/decals/collisionDebris/oil_medium_b.color.png",
+        "opacityMap": "/art/decals/collisionDebris/oil_medium_o.data.png",
+        "metallicFactor": 0.0,
+        "roughnessFactor": 1.0,
+        "roughnessMap": "/art/decals/collisionDebris/oil_medium_r.data.png",
+        "normalMap": "/art/decals/collisionDebris/oil_medium_nm.normal.png",
+        "normalMapStrength": 0.18
+      },
+      {},
+      {},
+      {}
+    ],
+    "castShadows": false,
+    "translucent": true,
+    "translucentBlendOp": "LerpAlpha",
+    "translucentZWrite": false,
+    "doubleSided": true,
+    "translucentRecvShadows": true
+  },
+  "yenshu_collision_debris_decal_coolant_medium": {
+    "name": "yenshu_collision_debris_decal_coolant_medium",
+    "mapTo": "yenshu_collision_debris_decal_coolant_medium",
+    "class": "Material",
+    "persistentId": "2ba8c043-a821-4221-92e9-f6d46cf4373d",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorMap": "/art/decals/collisionDebris/coolant_medium_b.color.png",
+        "opacityMap": "/art/decals/collisionDebris/coolant_medium_o.data.png",
+        "metallicFactor": 0.0,
+        "roughnessFactor": 1.0,
+        "roughnessMap": "/art/decals/collisionDebris/coolant_medium_r.data.png",
+        "normalMap": "/art/decals/collisionDebris/coolant_medium_nm.normal.png",
+        "normalMapStrength": 0.12
+      },
+      {},
+      {},
+      {}
+    ],
+    "castShadows": false,
+    "translucent": true,
+    "translucentBlendOp": "LerpAlpha",
+    "translucentZWrite": false,
+    "doubleSided": true,
+    "translucentRecvShadows": true
+  }
+}

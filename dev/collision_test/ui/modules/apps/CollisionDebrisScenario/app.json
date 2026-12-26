@@ -1,0 +1,22 @@
+{
+  "domElement": "<collision-debris-scenario></collision-debris-scenario>",
+  "name": "Collision Test Scenarios",
+  "types": [
+    "ui.apps.categories.gameplay"
+  ],
+  "description": "Stage and start controlled two-truck collision scenarios on the Collision Debris Test map.",
+  "css": {
+    "right": "10px",
+    "top": "50%",
+    "marginTop": "-88px",
+    "height": "176px",
+    "width": "270px"
+  },
+  "author": "gimmick423",
+  "version": "1.0",
+  "directive": "collisionDebrisScenario",
+  "appName": "collisionDebrisScenario",
+  "category": "Collision Debris",
+  "isAuxiliary": false,
+  "interactive": "yes"
+}

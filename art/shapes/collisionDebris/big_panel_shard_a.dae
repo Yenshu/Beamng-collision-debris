@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset>
+    <created>2026-01-01T00:00:00Z</created>
+    <modified>2026-01-01T00:00:00Z</modified>
+    <unit name="meter" meter="1"/>
+    <up_axis>Z_UP</up_axis>
+  </asset>
+  <library_effects>
+    <effect id="yenshu_collision_debris_car_panel-effect">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.5 0.5 0.5 1</color></diffuse>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_materials>
+    <material id="yenshu_collision_debris_car_panel" name="yenshu_collision_debris_car_panel">
+      <instance_effect url="#yenshu_collision_debris_car_panel-effect"/>
+    </material>
+  </library_materials>
+  <library_geometries>
+    <geometry id="yenshu_collision_debris_big_panel_shard_a-mesh" name="yenshu_collision_debris_big_panel_shard_a">
+      <mesh>
+        <source id="yenshu_collision_debris_big_panel_shard_a-positions">
+          <float_array id="yenshu_collision_debris_big_panel_shard_a-positions-array" count="108">-0.18600 -0.12900 0.00300 0.16500 -0.14100 0.00600 0.19500 -0.04500 0.00900 0.18000 0.12600 0.00300 -0.15000 0.14100 0.00750 -0.19800 0.03000 0.01050 -0.18600 -0.12900 -0.00375 0.16500 -0.14100 -0.00075 0.19500 -0.04500 0.00225 0.18000 0.12600 -0.00375 -0.15000 0.14100 0.00075 -0.19800 0.03000 0.00375 -0.06750 -0.00525 0.01425 0.06750 -0.00525 0.01425 0.06750 0.00525 0.01425 -0.06750 0.00525 0.01425 -0.06750 -0.00525 0.00825 0.06750 -0.00525 0.00825 0.06750 0.00525 0.00825 -0.06750 0.00525 0.00825 -0.07200 -0.07275 0.01200 0.02400 -0.07275 0.01200 0.02400 -0.06525 0.01200 -0.07200 -0.06525 0.01200 -0.07200 -0.07275 0.00750 0.02400 -0.07275 0.00750 0.02400 -0.06525 0.00750 -0.07200 -0.06525 0.00750 -0.07200 0.06525 0.01200 0.02400 0.06525 0.01200 0.02400 0.07275 0.01200 -0.07200 0.07275 0.01200 -0.07200 0.06525 0.00750 0.02400 0.06525 0.00750 0.02400 0.07275 0.00750 -0.07200 0.07275 0.00750</float_array>
+          <technique_common>
+            <accessor source="#yenshu_collision_debris_big_panel_shard_a-positions-array" count="36" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="yenshu_collision_debris_big_panel_shard_a-normals">
+          <float_array id="yenshu_collision_debris_big_panel_shard_a-normals-array" count="168">-0.00951 -0.02826 0.99956 -0.02302 0.03304 0.99919 0.01280 -0.01837 0.99975 0.14446 -0.03574 0.98887 0.00951 0.02826 -0.99956 0.02302 -0.03304 -0.99919 -0.01280 0.01837 -0.99975 -0.14446 0.03574 -0.98887 -0.03417 -0.99942 -0.00000 -0.03417 -0.99942 0.00000 0.95448 -0.29827 0.00000 0.95448 -0.29827 0.00000 0.99617 0.08738 0.00000 0.99617 0.08738 0.00000 0.04541 0.99897 0.00000 0.04541 0.99897 0.00000 -0.91786 0.39691 0.00000 -0.91786 0.39691 0.00000 -0.99716 -0.07526 -0.00000 -0.99716 -0.07526 0.00000 0.00000 0.00000 1.00000 0.00000 0.00000 1.00000 0.00000 0.00000 -1.00000 0.00000 0.00000 -1.00000 0.00000 -1.00000 0.00000 0.00000 -1.00000 0.00000 1.00000 0.00000 0.00000 1.00000 -0.00000 0.00000 0.00000 1.00000 0.00000 0.00000 1.00000 0.00000 -1.00000 0.00000 -0.00000 -1.00000 -0.00000 0.00000 0.00000 0.00000 1.00000 0.00000 0.00000 1.00000 0.00000 0.00000 -1.00000 0.00000 0.00000 -1.00000 0.00000 -1.00000 0.00000 0.00000 -1.00000 0.00000 1.00000 0.00000 0.00000 1.00000 -0.00000 0.00000 0.00000 1.00000 0.00000 0.00000 1.00000 0.00000 -1.00000 0.00000 -0.00000 -1.00000 -0.00000 0.00000 0.00000 0.00000 1.00000 0.00000 0.00000 1.00000 0.00000 0.00000 -1.00000 0.00000 0.00000 -1.00000 0.00000 -1.00000 0.00000 0.00000 -1.00000 0.00000 1.00000 0.00000 0.00000 1.00000 -0.00000 0.00000 0.00000 1.00000 0.00000 0.00000 1.00000 0.00000 -1.00000 0.00000 -0.00000 -1.00000 -0.00000 0.00000</float_array>
+          <technique_common>
+            <accessor source="#yenshu_collision_debris_big_panel_shard_a-normals-array" count="56" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="yenshu_collision_debris_big_panel_shard_a-vertices">
+          <input semantic="POSITION" source="#yenshu_collision_debris_big_panel_shard_a-positions"/>
+        </vertices>
+        <triangles material="yenshu_collision_debris_car_panel" count="56">
+          <input semantic="VERTEX" source="#yenshu_collision_debris_big_panel_shard_a-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#yenshu_collision_debris_big_panel_shard_a-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 1 2 1 3 1 0 2 3 2 4 2 0 3 4 3 5 3 6 4 8 4 7 4 6 5 9 5 8 5 6 6 10 6 9 6 6 7 11 7 10 7 0 8 6 8 7 8 0 9 7 9 1 9 1 10 7 10 8 10 1 11 8 11 2 11 2 12 8 12 9 12 2 13 9 13 3 13 3 14 9 14 10 14 3 15 10 15 4 15 4 16 10 16 11 16 4 17 11 17 5 17 5 18 11 18 6 18 5 19 6 19 0 19 12 20 13 20 14 20 12 21 14 21 15 21 16 22 18 22 17 22 16 23 19 23 18 23 12 24 16 24 17 24 12 25 17 25 13 25 13 26 17 26 18 26 13 27 18 27 14 27 14 28 18 28 19 28 14 29 19 29 15 29 15 30 19 30 16 30 15 31 16 31 12 31 20 32 21 32 22 32 20 33 22 33 23 33 24 34 26 34 25 34 24 35 27 35 26 35 20 36 24 36 25 36 20 37 25 37 21 37 21 38 25 38 26 38 21 39 26 39 22 39 22 40 26 40 27 40 22 41 27 41 23 41 23 42 27 42 24 42 23 43 24 43 20 43 28 44 29 44 30 44 28 45 30 45 31 45 32 46 34 46 33 46 32 47 35 47 34 47 28 48 32 48 33 48 28 49 33 49 29 49 29 50 33 50 34 50 29 51 34 51 30 51 30 52 34 52 35 52 30 53 35 53 31 53 31 54 35 54 32 54 31 55 32 55 28 55</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_visual_scenes>
+    <visual_scene id="Scene" name="Scene">
+      <node id="yenshu_collision_debris_big_panel_shard_a-node" name="yenshu_collision_debris_big_panel_shard_a" type="NODE">
+        <instance_geometry url="#yenshu_collision_debris_big_panel_shard_a-mesh">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="yenshu_collision_debris_car_panel" target="#yenshu_collision_debris_car_panel"/>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#Scene"/>
+  </scene>
+</COLLADA>

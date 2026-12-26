@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset>
+    <created>2026-01-01T00:00:00Z</created>
+    <modified>2026-01-01T00:00:00Z</modified>
+    <unit name="meter" meter="1"/>
+    <up_axis>Z_UP</up_axis>
+  </asset>
+  <library_effects>
+    <effect id="yenshu_collision_debris_car_panel-effect">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.5 0.5 0.5 1</color></diffuse>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_materials>
+    <material id="yenshu_collision_debris_car_panel" name="yenshu_collision_debris_car_panel">
+      <instance_effect url="#yenshu_collision_debris_car_panel-effect"/>
+    </material>
+  </library_materials>
+  <library_geometries>
+    <geometry id="yenshu_collision_debris_part_mirror_cap-mesh" name="yenshu_collision_debris_part_mirror_cap">
+      <mesh>
+        <source id="yenshu_collision_debris_part_mirror_cap-positions">
+          <float_array id="yenshu_collision_debris_part_mirror_cap-positions-array" count="30">-0.04200 -0.02100 0.00500 0.03500 -0.02800 0.00750 0.04550 0.01050 0.00500 0.01400 0.03150 0.01000 -0.03500 0.02100 0.00500 -0.04200 -0.02100 -0.01875 0.03500 -0.02800 -0.01625 0.04550 0.01050 -0.01875 0.01400 0.03150 -0.01375 -0.03500 0.02100 -0.01875</float_array>
+          <technique_common>
+            <accessor source="#yenshu_collision_debris_part_mirror_cap-positions-array" count="10" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="yenshu_collision_debris_part_mirror_cap-normals">
+          <float_array id="yenshu_collision_debris_part_mirror_cap-normals-array" count="48">-0.02585 0.07179 0.99708 0.05492 -0.15256 0.98677 -0.10522 0.01754 0.99429 0.02585 -0.07179 -0.99708 -0.05492 0.15256 -0.98677 0.10522 -0.01754 -0.99429 -0.09054 -0.99589 -0.00000 -0.09054 -0.99589 0.00000 0.96476 -0.26312 0.00000 0.96476 -0.26312 0.00000 0.55470 0.83205 0.00000 0.55470 0.83205 0.00000 -0.20953 0.97780 0.00000 -0.20953 0.97780 0.00000 -0.98639 0.16440 0.00000 -0.98639 0.16440 0.00000</float_array>
+          <technique_common>
+            <accessor source="#yenshu_collision_debris_part_mirror_cap-normals-array" count="16" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="yenshu_collision_debris_part_mirror_cap-vertices">
+          <input semantic="POSITION" source="#yenshu_collision_debris_part_mirror_cap-positions"/>
+        </vertices>
+        <triangles material="yenshu_collision_debris_car_panel" count="16">
+          <input semantic="VERTEX" source="#yenshu_collision_debris_part_mirror_cap-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#yenshu_collision_debris_part_mirror_cap-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 1 2 1 3 1 0 2 3 2 4 2 5 3 7 3 6 3 5 4 8 4 7 4 5 5 9 5 8 5 0 6 5 6 6 6 0 7 6 7 1 7 1 8 6 8 7 8 1 9 7 9 2 9 2 10 7 10 8 10 2 11 8 11 3 11 3 12 8 12 9 12 3 13 9 13 4 13 4 14 9 14 5 14 4 15 5 15 0 15</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_visual_scenes>
+    <visual_scene id="Scene" name="Scene">
+      <node id="yenshu_collision_debris_part_mirror_cap-node" name="yenshu_collision_debris_part_mirror_cap" type="NODE">
+        <instance_geometry url="#yenshu_collision_debris_part_mirror_cap-mesh">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="yenshu_collision_debris_car_panel" target="#yenshu_collision_debris_car_panel"/>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#Scene"/>
+  </scene>
+</COLLADA>

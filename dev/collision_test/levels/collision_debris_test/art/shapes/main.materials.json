@@ -1,0 +1,21 @@
+{
+  "yenshu_collision_debris_test_ramp_concrete": {
+    "name": "yenshu_collision_debris_test_ramp_concrete",
+    "mapTo": "yenshu_collision_debris_test_ramp_concrete",
+    "class": "Material",
+    "persistentId": "8d826960-e42a-5f64-9d2d-bf32bc32f391",
+    "version": 1.5,
+    "Stages": [
+      {
+        "baseColorMap": "/levels/collision_debris_test/art/terrains/concrete_floor.color.png",
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.72
+      },
+      {},
+      {},
+      {}
+    ],
+    "groundType": "CONCRETE",
+    "doubleSided": true
+  }
+}
