@@ -1,7 +1,7 @@
 # Collision Debris
 
-[![Release workflow](https://github.com/gimmick423/beamng-collision-debris/actions/workflows/release.yml/badge.svg)](https://github.com/gimmick423/beamng-collision-debris/actions/workflows/release.yml)
-[![Latest release](https://img.shields.io/github/v/release/gimmick423/beamng-collision-debris)](https://github.com/gimmick423/beamng-collision-debris/releases)
+[![Release workflow](https://github.com/Yenshu/beamng-collision-debris/actions/workflows/release.yml/badge.svg)](https://github.com/Yenshu/beamng-collision-debris/actions/workflows/release.yml)
+[![Latest release](https://img.shields.io/github/v/release/Yenshu/beamng-collision-debris)](https://github.com/Yenshu/beamng-collision-debris/releases)
 [![License: MPL 2.0](https://img.shields.io/badge/license-MPL--2.0-blue.svg)](LICENSE)
 
 Crash-aftermath effects for BeamNG.drive. Impacts can throw temporary glass, plastic, metal, and paint-tinted body fragments; severe crashes leave ground-impact damage marks; damaged engines, radiators, and brake hardware leave fluid spills; and sliding bodywork leaves scrape marks. Optional experimental features include surface-aware roof-slide tracks and a liquid-impact spray that emits visible oil and coolant droplets during strong collisions.

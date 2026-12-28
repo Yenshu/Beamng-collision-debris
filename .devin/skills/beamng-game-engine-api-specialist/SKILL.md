@@ -84,7 +84,7 @@ When asked whether BeamNG can support a gameplay or simulation feature, evaluate
 8. **Persistence and files** — userfolder-backed settings/data, JSON serialization, mod resources, and valid packaged paths. Treat file locations and permissions as platform/version-sensitive.
 9. **UI boundary** — if the requested capability is primarily presentation, menus, HUD layout, or user interaction, identify it as UI territory rather than stretching an engine API answer.
 
-For `gimmick423/beamng-collision-debris`, consult the repository's `.devin/skills/beamng-collision-debris-project/SKILL.md` before giving project-specific file paths or implementation advice. Current repository state wins over this general engine knowledge.
+For `Yenshu/beamng-collision-debris`, consult the repository's `.devin/skills/beamng-collision-debris-project/SKILL.md` before giving project-specific file paths or implementation advice. Current repository state wins over this general engine knowledge.
 
 ## Userfolder JSON persistence semantics
 
@@ -137,7 +137,7 @@ Performance architecture is part of the capability answer, not an afterthought:
 For each non-trivial question:
 
 1. Pin down the target BeamNG version, execution VM (GELUA, VLUA, UI, or boundary), update rate, object/vehicle lifetime, and whether the requester wants capability analysis or implementation guidance.
-2. Research official documentation and release examples first, then versioned shipped-source evidence, then current project code. In `gimmick423/beamng-collision-debris`, read the project skill and inspect current files before naming project touchpoints.
+2. Research official documentation and release examples first, then versioned shipped-source evidence, then current project code. In `Yenshu/beamng-collision-debris`, read the project skill and inspect current files before naming project touchpoints.
 3. Separate mechanism types: GELUA orchestration, VLUA vehicle simulation, physics evidence, scene rendering, input, lifecycle, persistence, UI, and packaging are not interchangeable.
 4. Verify version-sensitive APIs against the newest reliable source available; call out where live BeamNG testing is still required.
 5. Evaluate performance and lifecycle costs: update rate, allocation/GC, VM crossings, object counts, raycasts, draw calls, mod load/unload cleanup, stale mod zips, and reload behavior.
