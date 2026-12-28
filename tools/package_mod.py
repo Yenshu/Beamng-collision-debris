@@ -21,8 +21,8 @@ from dds_compressonator import (
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST_DIR = ROOT / "dist"
-RELEASE_ZIP = DIST_DIR / "yenshu_collision_debris.zip"
-TEST_HARNESS_ZIP = DIST_DIR / "yenshu_collision_debris_test_harness.zip"
+RELEASE_ZIP = DIST_DIR / "yenshuCollisionDebris.zip"
+TEST_HARNESS_ZIP = DIST_DIR / "yenshuCollisionDebrisTestHarness.zip"
 RELEASE_DIRS = ("scripts", "lua", "art", "ui/ui-vue")
 TEST_HARNESS_DIRS = ("levels", "ui/modules")
 TEST_HARNESS_ROOT = ROOT / "dev" / "collision_test"

@@ -15,7 +15,7 @@ beamstate={getPartDamageData=function() return {} end}
 wheels={wheels={}}
 '''
 lua.execute(BASE_LUA_PRELUDE+prelude)
-motion=lua.eval('require("vehicle/extensions/yenshu_collision_debris/motionEvidence")')[0]
+motion=lua.eval('require("vehicle/extensions/yenshuCollisionDebris/motionEvidence")')[0]
 assert motion.captureEngineAnchor(lua.eval('vec3')(1,0,1)) is None
 anchor=motion.captureNodeAnchor(lua.eval('vec3')(1,0,1),lua.eval('({[7]=true,[8]=true})'))
 assert anchor.nodeId==7,anchor

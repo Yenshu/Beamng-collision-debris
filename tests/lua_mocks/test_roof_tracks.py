@@ -12,7 +12,7 @@ be={getSurfaceHeightBelow=function(self,p) return 0 end}
 castRayStatic=nil
 '''
 lua.execute(BASE_LUA_PRELUDE + prelude)
-mod=lua.eval('require("ge/extensions/yenshu/collision/debris/roofTracks")')[0]
+mod=lua.eval('require("ge/extensions/yenshuCollisionDebris/roofTracks")')[0]
 assert mod.init(lua.eval("{maxSegments=320,lifetimeSeconds=60,fadeOutSeconds=8,groundOffset=0.025,segmentOverlap=0.010,maxSegmentLength=8.0,projectionDepth=0.75,fadeStart=140,fadeEnd=210,texture='roof.png'}"))==320
 out=mod.addSegment(0,0,.45, 1.2,0,.45, .22,.8,lua.eval("{r=1,g=0,b=0}"))
 print(tuple(out[i-1] if not hasattr(out[i-1],'x') else (round(out[i-1].x,3),round(out[i-1].y,3),round(out[i-1].z,3)) for i in range(1,4)))

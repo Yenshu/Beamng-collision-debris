@@ -48,7 +48,7 @@ def main() -> None:
     generate_roof_scrape_track(DECALS_DIR / "roof_scrape_b.color.png", seed=331)
     for index, surface in enumerate(("dirt", "mud", "gravel", "grass", "sand", "snow", "ice")):
         generate_surface_roof_scrape(DECALS_DIR / f"roof_scrape_{surface}_b.color.png", surface, seed=340 + index)
-    generate_liquid_flare_sprites(SHAPES_DIR.parent / "particles" / "yenshu_collision_debris")
+    generate_liquid_flare_sprites(SHAPES_DIR.parent / "particles" / "yenshuCollisionDebris")
     print(f"Generated {len(list(SHAPES_DIR.glob('*.dae')))} DAE meshes in {SHAPES_DIR} and {len(list(DECALS_DIR.glob('*_b.color.png')))} PBR decal texture pairs in {DECALS_DIR}")
 
 

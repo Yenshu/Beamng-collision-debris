@@ -6,7 +6,7 @@
     "node": ">=22.18.0"
   },
   "scripts": {
-    "lint": "eslint ui/ui-vue/mods/yenshu_collision_debris --max-warnings=0"
+    "lint": "eslint ui/ui-vue/mods/yenshuCollisionDebris --max-warnings=0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

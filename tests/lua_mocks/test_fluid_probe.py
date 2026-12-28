@@ -21,7 +21,7 @@ powertrain={getDevicesByType=function(t) if t=='combustionEngine' then return {e
 wheels={wheels={}}
 '''
 lua.execute(BASE_LUA_PRELUDE + prelude)
-probe=lua.eval('require("vehicle/extensions/yenshu_collision_debris/fluidProbe")')[0]
+probe=lua.eval('require("vehicle/extensions/yenshuCollisionDebris/fluidProbe")')[0]
 pos=lua.eval('vec3')(1,2,3)
 vel=lua.eval('vec3')(4,0,0)
 wheelDamage=lua.eval('({})')
@@ -38,7 +38,7 @@ probe.reset()
 probe.update(1.0,lua.eval('({})'))
 assert len(lua.globals().queued)==1,'probe active after reset'
 
-vehicle=lua.eval('require("vehicle/extensions/auto/yenshu_collision_debris")')[0]
+vehicle=lua.eval('require("vehicle/extensions/auto/yenshuCollisionDebris")')[0]
 probe.handleImpact(pos,vel,0.8,wheelDamage)
 vehicle.setEnabled(False)
 vehicle.updateGFX(0.45)

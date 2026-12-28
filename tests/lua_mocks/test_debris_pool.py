@@ -33,10 +33,10 @@ castRayStatic=nil
 '''
 lua.execute(BASE_LUA_PRELUDE + prelude)
 def one(x): return x[0] if isinstance(x, tuple) else x
-config=one(lua.execute('return require("ge/extensions/yenshu/collision/debris/config")'))
-mod=one(lua.execute('return require("ge/extensions/yenshu/collision/debris/debrisPool")'))
-emitters=one(lua.execute('return require("ge/extensions/yenshu/collision/debris/debrisEmitters")'))
-state=one(lua.execute('return require("ge/extensions/yenshu/collision/debris/debrisState")'))
+config=one(lua.execute('return require("ge/extensions/yenshuCollisionDebris/config")'))
+mod=one(lua.execute('return require("ge/extensions/yenshuCollisionDebris/debrisPool")'))
+emitters=one(lua.execute('return require("ge/extensions/yenshuCollisionDebris/debrisEmitters")'))
+state=one(lua.execute('return require("ge/extensions/yenshuCollisionDebris/debrisState")'))
 counts=mod.init(config.debris)
 print('init counts',counts)
 assert list(counts)==[56,12,220,48],counts

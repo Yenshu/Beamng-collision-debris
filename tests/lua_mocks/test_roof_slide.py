@@ -31,10 +31,13 @@ v.data.nodes[10]={cid=10,pos=vec3(0.6,0,1.4),name='rf1l'}
 v.data.nodes[11]={cid=11,pos=vec3(-0.6,0,1.4),name='rf1r'}
 '''
 lua.execute(BASE_LUA_PRELUDE + prelude)
-mod=lua.eval('require("vehicle/extensions/yenshu_collision_debris/roofSlide")')[0]
-collision_events=lua.eval('require("vehicle/extensions/yenshu_collision_debris/nodeCollisionEvents")')
+mod=lua.eval('require("vehicle/extensions/yenshuCollisionDebris/roofSlide")')[0]
+collision_events=lua.eval('require("vehicle/extensions/yenshuCollisionDebris/nodeCollisionEvents")')
 collision_events = collision_events[0] if isinstance(collision_events, tuple) else collision_events
 collision_events.install()
+mod.update(0.1)
+assert lua.globals().scanCount == 0, 'experimental roof-slide scanning was enabled by default'
+mod.setEnabled(True)
 mod.update(0.1)
 assert not any('onVehicleRoofSlide' in lua.globals().queued[i] for i in range(1,len(lua.globals().queued)+1)),'first contact should establish lane without segment'
 class ExternalVec:
@@ -62,5 +65,9 @@ mod.update(0.1)
 assert len([x for x in [lua.globals().queued[i] for i in range(1,len(lua.globals().queued)+1)] if 'onVehicleRoofSlide' in x])==1,'reset upright lane should not connect across the interruption'
 mod.update(0.1)
 assert len([x for x in [lua.globals().queued[i] for i in range(1,len(lua.globals().queued)+1)] if 'onVehicleRoofSlide' in x])==2,'lane continuity did not resume correctly'
+mod.setEnabled(False)
+scan_count = lua.globals().scanCount
+mod.update(0.1)
+assert lua.globals().scanCount == scan_count, 'disabled experimental roof-slide feature kept scanning'
 mod.resetAll()
 print('PASS')

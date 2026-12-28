@@ -19,7 +19,7 @@ wheels={wheels={}}
 wheels.wheels[0]={name='wheelFL',node1=1,node2=2}
 '''
 lua.execute(BASE_LUA_PRELUDE + prelude)
-brake=lua.eval('require("vehicle/extensions/yenshu_collision_debris/brakeFluid")')[0]
+brake=lua.eval('require("vehicle/extensions/yenshuCollisionDebris/brakeFluid")')[0]
 probe=lua.eval('({intensity=0.8,vel=vec3(2,0,0),wheelImpactDamage={}})')
 snapshot=lua.eval('({powertrain={wheelaxleFL=true}})')
 brake.scanAndQueue(probe,snapshot)

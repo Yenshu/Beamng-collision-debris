@@ -29,7 +29,7 @@ obj={
 }
 '''
 lua.execute(BASE_LUA_PRELUDE + prelude)
-spray = lua.eval('require("vehicle/extensions/yenshu_collision_debris/liquidSpray")')[0]
+spray = lua.eval('require("vehicle/extensions/yenshuCollisionDebris/liquidSpray")')[0]
 vel = lua.eval('vec3')(8, 0, 4)
 normal = lua.eval('vec3')(0, 0, 1)
 
@@ -60,7 +60,7 @@ log_len = len(lua.globals().particleLog)
 spray.update(0.2)
 assert len(lua.globals().particleLog) == log_len, 'reset did not stop the active liquid burst'
 
-collision_events = lua.eval('require("vehicle/extensions/yenshu_collision_debris/nodeCollisionEvents")')
+collision_events = lua.eval('require("vehicle/extensions/yenshuCollisionDebris/nodeCollisionEvents")')
 collision_events = collision_events[0] if isinstance(collision_events, tuple) else collision_events
 assert collision_events.install() is None
 lua.globals().testVel = vel
