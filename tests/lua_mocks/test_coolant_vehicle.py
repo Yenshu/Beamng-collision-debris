@@ -4,7 +4,7 @@
 from lupa import LuaRuntime
 from lua_test_bootstrap import BASE_LUA_PRELUDE
 lua=LuaRuntime(unpack_returned_tuples=True)
-code=open('lua/vehicle/extensions/auto/yenshu_collision_debris.lua').read()
+code=open('lua/vehicle/extensions/auto/yenshuCollisionDebris.lua').read()
 harness=r'''
 queued={}; logs={}
 function log(level,tag,msg) table.insert(logs,tostring(msg)) end

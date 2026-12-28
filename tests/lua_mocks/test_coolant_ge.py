@@ -4,7 +4,7 @@
 from lupa import LuaRuntime
 from lua_test_bootstrap import BASE_LUA_PRELUDE
 lua=LuaRuntime(unpack_returned_tuples=True)
-code=open('lua/ge/extensions/yenshu/collision/debris/groundDecals.lua').read()
+code=open('lua/ge/extensions/yenshuCollisionDebris/groundDecals.lua').read()
 prelude=r'''
 function quatFromEuler(x,y,z) return {x=0,y=0,z=0,w=1} end
 function log() end

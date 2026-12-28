@@ -12,7 +12,7 @@ export default [
   js.configs.recommended,
   ...pluginVue.configs["flat/essential"],
   {
-    files: ["ui/ui-vue/mods/yenshu_collision_debris/**/*.{js,vue}"],
+    files: ["ui/ui-vue/mods/yenshuCollisionDebris/**/*.{js,vue}"],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: "module",

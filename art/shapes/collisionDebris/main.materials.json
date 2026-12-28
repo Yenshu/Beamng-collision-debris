@@ -82,15 +82,18 @@
           0.67,
           0.45
         ],
-        "metallicFactor": 0.0,
-        "roughnessFactor": 0.04
+        "metallicFactor": 0.75,
+        "roughnessFactor": 0.0
       },
       {},
       {},
       {}
     ],
+    "castShadows": false,
+    "dynamicCubemap": true,
     "translucent": true,
-    "translucentBlendOp": "LerpAlpha",
+    "translucentBlendOp": "PreMulAlpha",
+    "translucentRecvShadows": true,
     "doubleSided": true
   },
   "yenshu_collision_debris_debris_scrap": {

@@ -21,7 +21,7 @@ v.data.nodes[10]={cid=10}
 v.data.nodes[11]={cid=11}
 '''
 lua.execute(BASE_LUA_PRELUDE + prelude)
-scrape=lua.eval('require("vehicle/extensions/yenshu_collision_debris/scrape")')[0]
+scrape=lua.eval('require("vehicle/extensions/yenshuCollisionDebris/scrape")')[0]
 scrape.update(1.0)
 assert len(lua.globals().queued)==0,'scrape emitted without crash window'
 scrape.onImpact(0.8)

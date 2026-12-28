@@ -24,7 +24,7 @@ scenetree={
 }
 core_environment={groundModels={GRASS={isAlias=false,parent='none'},DIRT_ROCKY={isAlias=true,parent='GRAVEL'},GRAVEL={isAlias=false,parent='none'}}}
 ''')
-mod=lua.eval('require("ge/extensions/yenshu/collision/debris/roofTracks")')[0]
+mod=lua.eval('require("ge/extensions/yenshuCollisionDebris/roofTracks")')[0]
 config=lua.eval(r'''{
  maxSegments=10,lifetimeSeconds=60,fadeOutSeconds=8,groundOffset=0.025,segmentOverlap=0.010,maxSegmentLength=8.0,projectionDepth=0.75,fadeStart=140,fadeEnd=210,
  texture='fallback.png',

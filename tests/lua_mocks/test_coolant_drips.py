@@ -4,7 +4,7 @@
 from lupa import LuaRuntime
 from lua_test_bootstrap import BASE_LUA_PRELUDE
 lua=LuaRuntime(unpack_returned_tuples=True)
-code=open('lua/ge/extensions/yenshu/collision/debris/coolantDrips.lua').read()
+code=open('lua/ge/extensions/yenshuCollisionDebris/coolantDrips.lua').read()
 prelude=r'''
 function log() end
 created={}

@@ -29,7 +29,7 @@ core_environment={groundModels={
  ASPHALT_WET={isAlias=false,parent='none'},
 }}
 ''')
-mod=lua.eval('require("ge/extensions/yenshu/collision/debris/terrainSurface")')[0]
+mod=lua.eval('require("ge/extensions/yenshuCollisionDebris/terrainSurface")')[0]
 
 def setmat(gm, internal, index=0):
     lua.eval('material').gm=gm

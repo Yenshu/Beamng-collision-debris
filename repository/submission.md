@@ -1,13 +1,13 @@
-# BeamNG Repository submission — Collision Debris 0.4.9
+# BeamNG Repository submission — Collision Debris 0.4.10
 
 Copy these details into the BeamNG Repository upload form. This file is source-side metadata only; it is intentionally not included in the mod zip.
 
 ## Identity
 
 - **Resource title:** `Collision Debris Release`
-- **Version:** `0.4.9`
-- **Displayed name:** `Collision Debris Release 0.4.9` — the Repository appends the version after the title, so do not duplicate `0.4.9` inside the title.
-- **Zip filename:** `yenshu_collision_debris.zip` — keep this stable across updates; do not add the version to the filename.
+- **Version:** `0.4.10`
+- **Displayed name:** `Collision Debris Release 0.4.10` — the Repository appends the version after the title, so do not duplicate `0.4.10` inside the title.
+- **Zip filename:** `yenshuCollisionDebris.zip` — keep this stable across updates; do not add the version to the filename.
 - **Resource icon:** `repository/icon.png` — prepared at exactly 96×96 from the validated warning-sign artwork; `repository/icon_source.png` is the higher-resolution source.
 - **License:** `Mozilla Public License 2.0 (MPL-2.0)` — copyright `Yenshu`; mention this in the overview/license field if the form provides one.
 
@@ -34,9 +34,9 @@ License: Mozilla Public License 2.0 (MPL-2.0). Copyright (c) 2026 Yenshu.
 3. Open the pause menu's **Mods** tab to adjust effect lifetimes, reset settings, or enable experimental features. Experimental features are disabled by default.
 4. To clear active effects manually, bind **Collision Debris: Clear All** in **Options → Controls → Gameplay**.
 5. Optional Game Engine Lua console commands:
-   - `yenshu_collision_debris.spawnTestImpact()`
-   - `yenshu_collision_debris.clearAll()`
-   - `yenshu_collision_debris.setEnabled(false)`
+   - `yenshuCollisionDebris.spawnTestImpact()`
+   - `yenshuCollisionDebris.clearAll()`
+   - `yenshuCollisionDebris.setEnabled(false)`
 
 ## Required form assets
 

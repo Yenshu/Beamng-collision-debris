@@ -6,8 +6,8 @@ from lua_test_bootstrap import BASE_LUA_PRELUDE
 
 lua = LuaRuntime()
 lua.execute(BASE_LUA_PRELUDE + r'''
-local vehicle = require("vehicle/extensions/auto/yenshu_collision_debris")
-local events = require("vehicle/extensions/yenshu_collision_debris/nodeCollisionEvents")
+local vehicle = require("vehicle/extensions/auto/yenshuCollisionDebris")
+local events = require("vehicle/extensions/yenshuCollisionDebris/nodeCollisionEvents")
 local heard = 0
 local function stock(value)
   return value + 1

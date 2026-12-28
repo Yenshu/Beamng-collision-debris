@@ -13,7 +13,7 @@ engine={getPartCondition=function(self,part) if part then return 1,{} end return
 powertrain={getDevicesByType=function(t) if t=='combustionEngine' then return {engine} end return {} end}
 '''
 lua.execute(BASE_LUA_PRELUDE + prelude)
-engine_damage=lua.eval('require("vehicle/extensions/yenshu_collision_debris/engineDamage")')[0]
+engine_damage=lua.eval('require("vehicle/extensions/yenshuCollisionDebris/engineDamage")')[0]
 lua.globals().engineDamage=engine_damage
 get=lua.eval('function(snapshot) local severity,evidence=engineDamage.getSeverity(snapshot); return {severity=severity,evidence=evidence} end')
 

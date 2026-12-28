@@ -8,7 +8,7 @@ lua = LuaRuntime(unpack_returned_tuples=True)
 lua.execute(BASE_LUA_PRELUDE + r'''
 writes={}
 function jsonReadFile(path)
- assert(path == '/settings/yenshu_collision_debris/config.json')
+ assert(path == '/settings/yenshuCollisionDebris/config.json')
  return {version=1, mediumDebrisLifetimeSeconds=12.25, experimentalFeatures={liquidImpactSpray=true}}
 end
 function jsonWriteFile(path,out,pretty,numberPrecision,atomicWrite)
@@ -16,7 +16,7 @@ function jsonWriteFile(path,out,pretty,numberPrecision,atomicWrite)
  return true
 end
 FS={
- fileExists=function(self,path) return path == '/settings/yenshu_collision_debris/config.json' end,
+ fileExists=function(self,path) return path == '/settings/yenshuCollisionDebris/config.json' end,
  directoryExists=function(self,path) return true end,
  directoryCreate=function(self,path,recursive) end,
 }
@@ -25,8 +25,8 @@ FS={
 def one(x):
     return x[0] if isinstance(x, tuple) else x
 
-config = one(lua.execute('return require("ge/extensions/yenshu/collision/debris/config")'))
-settings = one(lua.execute('return require("ge/extensions/yenshu/collision/debris/settings")'))
+config = one(lua.execute('return require("ge/extensions/yenshuCollisionDebris/config")'))
+settings = one(lua.execute('return require("ge/extensions/yenshuCollisionDebris/settings")'))
 
 assert config.debris.smallScatter.lifetimeSeconds == config.lifetimeSettings.smallScatterLifetimeSeconds.default
 assert config.debris.medium.lifetimeSeconds == config.lifetimeSettings.mediumDebrisLifetimeSeconds.default
@@ -36,6 +36,7 @@ assert config.decals.lifetimeSeconds == config.lifetimeSettings.impactDecalLifet
 assert config.decals.scratchLifetimeSeconds == config.lifetimeSettings.scrapeMarkLifetimeSeconds.default
 assert config.roofTracks.lifetimeSeconds == config.lifetimeSettings.roofTrackLifetimeSeconds.default
 assert config.experimentalFeatures.liquidImpactSpray.enabled is None
+assert config.experimentalFeatures.roofSlideTracks.enabled is None
 
 settings.init(config)
 
@@ -51,13 +52,17 @@ keys = [
 
 assert config.debris.medium.lifetimeSeconds == 12.25
 assert config.experimentalFeatures.liquidImpactSpray.enabled is True
+assert config.experimentalFeatures.roofSlideTracks.enabled is False
 state = settings.uiState()
 assert state.success is True
 assert state.settingsRevision == 0
 assert state.settings.mediumDebrisLifetimeSeconds == 12.25
 assert state.experimentalFeatures.liquidImpactSpray is True
+assert state.experimentalFeatures.roofSlideTracks is False
 assert state.experimentalFeatureMeta.liquidImpactSpray.default is False
 assert state.experimentalFeatureMeta.liquidImpactSpray.label is not None
+assert state.experimentalFeatureMeta.roofSlideTracks.default is False
+assert state.experimentalFeatureMeta.roofSlideTracks.label is not None
 for key in keys:
     assert state.settings[key] is not None, key
     meta = state.meta[key]
@@ -109,13 +114,18 @@ experimental_result = settings.uiSet('liquidImpactSpray', False)
 assert experimental_result.success is True and experimental_result.saved is True
 assert experimental_result.experimentalFeatures.liquidImpactSpray is False
 assert config.experimentalFeatures.liquidImpactSpray.enabled is False
+roof_experimental_result = settings.uiSet('roofSlideTracks', True)
+assert roof_experimental_result.success is True and roof_experimental_result.saved is True
+assert roof_experimental_result.experimentalFeatures.roofSlideTracks is True
+assert config.experimentalFeatures.roofSlideTracks.enabled is True
 invalid_experimental = settings.uiSet('liquidImpactSpray', 'not-a-boolean')
 assert invalid_experimental.success is False and invalid_experimental.reason == 'invalid_value'
-assert lua.eval('#writes') == 8
-write = lua.eval('writes[8]')
-assert write.path == '/settings/yenshu_collision_debris/config.json'
+assert lua.eval('#writes') == 9
+write = lua.eval('writes[9]')
+assert write.path == '/settings/yenshuCollisionDebris/config.json'
 assert write.out.version == 1
 assert write.out.experimentalFeatures.liquidImpactSpray is False
+assert write.out.experimentalFeatures.roofSlideTracks is True
 assert write.pretty is True
 assert write.atomicWrite is True
 
@@ -123,7 +133,9 @@ reset = settings.uiResetDefaults()
 assert reset.success is True and reset.saved is True
 assert reset.settingsRevision == 1
 assert reset.experimentalFeatures.liquidImpactSpray is False
+assert reset.experimentalFeatures.roofSlideTracks is False
 assert config.experimentalFeatures.liquidImpactSpray.enabled is False
+assert config.experimentalFeatures.roofSlideTracks.enabled is False
 reset_mismatch = lua.eval(r'''(function(cfg, values)
  local function targetValue(meta)
   local target = cfg[meta.target[1]]
@@ -146,7 +158,7 @@ assert stale.success is False and stale.reason == 'settings_reset'
 assert config.debris.medium.lifetimeSeconds == config.lifetimeSettings.mediumDebrisLifetimeSeconds.default
 current = settings.uiSet('mediumDebrisLifetimeSeconds', config.lifetimeSettings.mediumDebrisLifetimeSeconds.default, 1)
 assert current.success is True and current.saved is True
-assert lua.eval('#writes') == 10
+assert lua.eval('#writes') == 11
 
 bad = settings.uiSet('unknownSetting', 7.0)
 assert bad.success is False and bad.reason == 'unknown_setting'
@@ -166,12 +178,13 @@ for updates, reason in [
     rejected = settings.uiSetLifetimes(lua.table_from(updates), 1)
     assert rejected.success is False and rejected.reason == reason
     assert config.debris.medium.lifetimeSeconds == reset.settings.mediumDebrisLifetimeSeconds
-    assert lua.eval('#writes') == 10
+    assert lua.eval('#writes') == 11
 accepted = settings.uiSetLifetimes(batch, 1)
 assert accepted.success is True and accepted.saved is True
 assert config.debris.medium.lifetimeSeconds == 30.0
 assert config.debris.large.lifetimeSeconds == 60.0
-assert lua.eval('#writes') == 11
-written = lua.eval('writes[11].out')
+assert lua.eval('#writes') == 12
+written = lua.eval('writes[12].out')
 assert written.mediumDebrisLifetimeSeconds == 30.0 and written.largeDebrisLifetimeSeconds == 60.0
+
 print('PASS')

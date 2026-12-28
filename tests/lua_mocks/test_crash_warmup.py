@@ -48,12 +48,17 @@ function getObjectByID(id)
 end
 '''
 lua.execute(BASE_LUA_PRELUDE + prelude)
-mod=lua.execute(open('lua/ge/extensions/yenshu/collision/debris.lua').read())
+mod=lua.execute(open('lua/ge/extensions/yenshuCollisionDebris.lua').read())
 if isinstance(mod,tuple): mod=mod[0]
 mod.onClientPostStartMission('/levels/test')
 mod.onVehicleRoofSlide(1,2, 0,0,0.45,1,0,0.45,0.5,0.8,-1,-1, 0,1,0.45,1,1,0.45,0.5,0.8,-1,-1)
 stats=mod.getStats()
-print('roof batch validation',stats.activeRoofTrackSegments)
+print('roof batch validation before opt-in',stats.activeRoofTrackSegments)
+assert stats.activeRoofTrackSegments==0,stats.activeRoofTrackSegments
+lua.execute('require("ge/extensions/yenshuCollisionDebris/config").experimentalFeatures.roofSlideTracks.enabled=true')
+mod.onVehicleRoofSlide(1,2, 0,0,0.45,1,0,0.45,0.5,0.8,-1,-1, 0,1,0.45,1,1,0.45,0.5,0.8,-1,-1)
+stats=mod.getStats()
+print('roof batch validation after opt-in',stats.activeRoofTrackSegments)
 assert stats.activeRoofTrackSegments==2,stats.activeRoofTrackSegments
 created=lua.globals().created
 counts={'TSStatic':0,'Material':0}

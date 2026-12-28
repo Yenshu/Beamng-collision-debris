@@ -9,7 +9,7 @@ lua.execute(BASE_LUA_PRELUDE + '''
 currentVehicle=nil
 function getObjectByID(id) return currentVehicle end
 ''')
-paint = lua.execute('return require("ge/extensions/yenshu/collision/debris/vehiclePaint")')
+paint = lua.execute('return require("ge/extensions/yenshuCollisionDebris/vehiclePaint")')
 if isinstance(paint, tuple):
     paint = paint[0]
 

@@ -53,10 +53,10 @@ Build the release zip and separate development test-harness zip:
 python3 tools/package_mod.py
 ```
 
-The release package is `dist/yenshu_collision_debris.zip`. The harness package is `dist/yenshu_collision_debris_test_harness.zip` and is only for development testing.
+The release package is `dist/yenshuCollisionDebris.zip`. The harness package is `dist/yenshuCollisionDebrisTestHarness.zip` and is only for development testing.
 
 ## GitHub releases
 
-Push a tag like `v0.4.4` whose version matches `MOD_VERSION` in `lua/ge/extensions/yenshu/collision/debris.lua`. The release workflow runs the tests, builds `yenshu_collision_debris.zip`, validates its BeamNG folder layout, and publishes the zip with checksums.
+Push a tag like `v0.4.4` whose version matches `MOD_VERSION` in `lua/ge/extensions/yenshuCollisionDebris.lua`. The release workflow runs the tests, builds `yenshuCollisionDebris.zip`, validates its BeamNG folder layout, and publishes the zip with checksums.
 
 Detailed architecture, validation, performance, and maintenance notes for coding agents live in `.devin/skills/beamng-collision-debris-project/SKILL.md`.

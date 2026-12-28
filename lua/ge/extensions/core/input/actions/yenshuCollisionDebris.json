@@ -1,0 +1,10 @@
+{
+  "yenshuCollisionDebrisClearAll": {
+    "cat": "gameplay",
+    "order": 95,
+    "ctx": "tlua",
+    "onDown": "if yenshuCollisionDebris and yenshuCollisionDebris.clearAll then yenshuCollisionDebris.clearAll() end",
+    "title": "Collision Debris: Clear All",
+    "desc": "Clears all active collision debris, fluid spills, scrape marks, and roof-slide tracks."
+  }
+}
