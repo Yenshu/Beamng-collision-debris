@@ -42,7 +42,7 @@ When asked what BeamNG can do with UI, evaluate these separately instead of trea
 6. **HUD apps/layouts** — legacy AngularJS apps use `ui/modules/apps/<AppName>/app.js`, `app.json`, and `app.png`; newer versions may support Vue HUD apps. Treat layout manipulation APIs such as `ui_appLayouts` as internal/version-sensitive unless verified.
 7. **Runtime overlays or DOM hacks** — technically possible in a web UI environment but not automatically supported. Never present outer-DOM manipulation as stable public API; prefer documented slots/components.
 
-For `gimmick423/beamng-collision-debris`, consult `.devin/skills/beamng-collision-debris-project/SKILL.md` before giving project-specific file paths or implementation advice. Current repository state wins over this general engine knowledge.
+For `Yenshu/beamng-collision-debris`, consult `.devin/skills/beamng-collision-debris-project/SKILL.md` before giving project-specific file paths or implementation advice. Current repository state wins over this general engine knowledge.
 
 ## UI ↔ Lua communication
 
@@ -89,7 +89,7 @@ Recommend UI that feels native to BeamNG rather than generic web UI:
 For each non-trivial question:
 
 1. Pin down the target BeamNG version, UI surface (pause card, dedicated tab, standalone route, Options, HUD app, main menu), and whether the requester wants capability analysis or implementation guidance.
-2. Research official documentation and release examples first, then versioned shipped UI evidence, then current project code. In `gimmick423/beamng-collision-debris`, read the project skill and inspect current files before naming project touchpoints.
+2. Research official documentation and release examples first, then versioned shipped UI evidence, then current project code. In `Yenshu/beamng-collision-debris`, read the project skill and inspect current files before naming project touchpoints.
 3. Separate mechanism types: pause-menu cards, full routes, HUD apps, Options UI, input bindings, Lua extensions, dynamic game rendering, and DOM/web assets are not interchangeable.
 4. Verify version-sensitive UI APIs against the newest reliable source available; call out where live BeamNG testing is still required.
 5. Evaluate lifecycle and performance costs: bridge frequency, event payloads, Lua update hooks, memory allocation, listener cleanup, mod load/unload cleanup, stale mod zips, and reload behavior.

@@ -5,7 +5,7 @@ description: "Use for read-only Lua/BeamNG code-quality and architecture review 
 
 # Lua/BeamNG code-quality and architecture reviewer
 
-Use this skill for read-only review of Lua code and architecture in BeamNG.drive projects, especially `gimmick423/beamng-collision-debris`.
+Use this skill for read-only review of Lua code and architecture in BeamNG.drive projects, especially `Yenshu/beamng-collision-debris`.
 
 This reviewer role is distinct from `beamng-game-engine-api-specialist`, `beamng-asset-pipeline-specialist`, and `beamng-ui-engine-api-specialist`. It reviews existing project code after it lands. Its use is **post-merge review of merged PRs or exact committed trees**, not implementation planning, pre-merge design review, implementation, or open-ended redesign.
 
@@ -40,7 +40,7 @@ Use `.devin/skills/beamng-game-engine-api-specialist/SKILL.md` as the canonical 
 
 ## Project boundary expectations
 
-For `gimmick423/beamng-collision-debris`, apply the current repository structure and `.devin/skills/beamng-collision-debris-project/SKILL.md` as the source of current project facts. Keep only these high-level expectations in mind:
+For `Yenshu/beamng-collision-debris`, apply the current repository structure and `.devin/skills/beamng-collision-debris-project/SKILL.md` as the source of current project facts. Keep only these high-level expectations in mind:
 
 - The Vehicle Lua entry point should orchestrate detection/evidence modules rather than accumulate feature implementation.
 - The Game Engine Lua entry point should own lifecycle, routing, and integration rather than rendering, pool internals, surface logic, or feature state.

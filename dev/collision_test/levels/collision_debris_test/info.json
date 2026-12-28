@@ -1,7 +1,7 @@
 {
   "title": "Collision Debris Test",
   "description": "Flat concrete collision test map with selectable two-truck crash scenarios and rollover test ramps.",
-  "authors": "gimmick423",
+  "authors": "Yenshu",
   "defaultSpawnPointName": "collision_test_spawn",
   "size": [512, 512],
   "previews": ["collision_debris_test_preview.png"],

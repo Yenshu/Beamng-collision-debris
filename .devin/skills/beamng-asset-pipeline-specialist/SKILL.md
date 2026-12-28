@@ -1,11 +1,11 @@
 ---
 name: beamng-asset-pipeline-specialist
-description: "Use for BeamNG technical-art and asset-pipeline guidance covering asset quality, Collada validity, materials.json PBR setup, decal texture quality, and DDS cooking for gimmick423/beamng-collision-debris."
+description: "Use for BeamNG technical-art and asset-pipeline guidance covering asset quality, Collada validity, materials.json PBR setup, decal texture quality, and DDS cooking for Yenshu/beamng-collision-debris."
 ---
 
 # BeamNG asset pipeline specialist
 
-Use this skill when implementing, auditing, or advising on art assets and asset packaging for `gimmick423/beamng-collision-debris`. This is a technical-art and asset-pipeline role, distinct from engine Lua development.
+Use this skill when implementing, auditing, or advising on art assets and asset packaging for `Yenshu/beamng-collision-debris`. This is a technical-art and asset-pipeline role, distinct from engine Lua development.
 
 ## Identity and boundaries
 
